@@ -27,6 +27,11 @@ export default async function EditPostPage({
       initialDescription={post.description}
       initialContent={post.content}
       initialPinned={post.pinned || false}
+      initialKind={post.kind === "essay" ? "essay" : "blog"}
+      initialTheme={post.theme ?? ""}
+      initialSeries={post.series ?? ""}
+      initialSeriesPart={post.seriesPart}
+      initialDek={post.dek ?? ""}
     />
   );
 }

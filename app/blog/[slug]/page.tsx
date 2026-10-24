@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { getPostBySlug } from "@/lib/blog";
 import { isAdmin } from "@/lib/admin-auth";
@@ -47,15 +47,9 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+  if (post.kind === "essay") redirect(`/essays/${slug}`);
 
   const admin = await isAdmin();
-
-  const plainText = post.content
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
-  const readTime = Math.max(1, Math.round(wordCount / 230));
 
   return (
     <article>
@@ -94,7 +88,7 @@ export default async function BlogPostPage({
         >
           <time dateTime={post.date}>{dateline(post.date)}</time>
           {" · "}
-          {wordCount.toLocaleString()} words · {readTime} min read
+          {post.words.toLocaleString()} words · {post.minutes} min read
         </p>
         {post.description && (
           <p

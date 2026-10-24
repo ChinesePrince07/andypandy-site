@@ -19,6 +19,11 @@ interface Props {
   initialDescription: string;
   initialContent: string;
   initialPinned: boolean;
+  initialKind: "blog" | "essay";
+  initialTheme: string;
+  initialSeries: string;
+  initialSeriesPart?: number;
+  initialDek: string;
 }
 
 function parseDate(dateStr: string) {
@@ -46,6 +51,11 @@ export default function EditForm({
   initialDescription,
   initialContent,
   initialPinned,
+  initialKind,
+  initialTheme,
+  initialSeries,
+  initialSeriesPart,
+  initialDek,
 }: Props) {
   const parsed = parseDate(initialDate);
   const [title, setTitle] = useState(initialTitle);
@@ -54,6 +64,13 @@ export default function EditForm({
   const [description, setDescription] = useState(initialDescription);
   const [content, setContent] = useState(initialContent);
   const [pinned, setPinned] = useState(initialPinned);
+  const [kind, setKind] = useState<"blog" | "essay">(initialKind);
+  const [theme, setTheme] = useState(initialTheme);
+  const [series, setSeries] = useState(initialSeries);
+  const [seriesPart, setSeriesPart] = useState(
+    initialSeriesPart?.toString() ?? "",
+  );
+  const [dek, setDek] = useState(initialDek);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
@@ -76,11 +93,16 @@ export default function EditForm({
         description,
         content,
         pinned,
+        kind,
+        theme,
+        series,
+        seriesPart,
+        dek,
       }),
     });
 
     if (res.ok) {
-      router.push(`/blog/${slug}`);
+      router.push(kind === "essay" ? `/essays/${slug}` : `/blog/${slug}`);
     } else {
       setMessage("Failed to save");
       setSaving(false);
@@ -185,7 +207,7 @@ export default function EditForm({
           />
         </div>
 
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <label className="block text-xs font-medium text-muted mb-1">
               Date
@@ -226,13 +248,32 @@ export default function EditForm({
             <button
               type="button"
               onClick={() => setPinned(!pinned)}
+              aria-pressed={pinned}
               className={`w-full border px-4 py-2.5 text-sm font-medium transition-colors ${
                 pinned
                   ? "border-ink bg-ink text-paper"
-                  : "border-rule bg-paper text-faint hover:border-accent"
+                  : "border-rule bg-paper text-muted hover:border-accent"
               }`}
             >
               {pinned ? "Pinned" : "Not pinned"}
+            </button>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-muted mb-1">
+              Kind
+            </label>
+            <button
+              type="button"
+              onClick={() => setKind(kind === "essay" ? "blog" : "essay")}
+              aria-label={`Post kind: ${kind === "essay" ? "Essay" : "Blog post"}`}
+              aria-pressed={kind === "essay"}
+              className={`w-full border px-4 py-2.5 text-sm font-medium transition-colors ${
+                kind === "essay"
+                  ? "border-ink bg-ink text-paper"
+                  : "border-rule bg-paper text-muted hover:border-accent"
+              }`}
+            >
+              {kind === "essay" ? "Essay" : "Blog post"}
             </button>
           </div>
         </div>
@@ -249,6 +290,79 @@ export default function EditForm({
             className="w-full border border-rule px-4 py-2.5 text-sm focus:border-accent focus:outline-none"
           />
         </div>
+
+        {kind === "essay" && (
+          <div className="space-y-4 border-l-2 border-rule pl-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label
+                  htmlFor="essay-theme"
+                  className="block text-xs font-medium text-muted mb-1"
+                >
+                  Theme
+                </label>
+                <input
+                  id="essay-theme"
+                  type="text"
+                  value={theme}
+                  onChange={(e) => setTheme(e.target.value)}
+                  placeholder="Death"
+                  className="w-full border border-rule px-4 py-2.5 text-sm focus:border-accent focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="essay-series"
+                  className="block text-xs font-medium text-muted mb-1"
+                >
+                  Series
+                </label>
+                <input
+                  id="essay-series"
+                  type="text"
+                  value={series}
+                  onChange={(e) => setSeries(e.target.value)}
+                  placeholder="Death"
+                  className="w-full border border-rule px-4 py-2.5 text-sm focus:border-accent focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="essay-series-part"
+                  className="block text-xs font-medium text-muted mb-1"
+                >
+                  Series part
+                </label>
+                <input
+                  id="essay-series-part"
+                  type="number"
+                  min="1"
+                  step="1"
+                  value={seriesPart}
+                  onChange={(e) => setSeriesPart(e.target.value)}
+                  placeholder="1"
+                  className="w-full border border-rule px-4 py-2.5 text-sm focus:border-accent focus:outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                htmlFor="essay-dek"
+                className="block text-xs font-medium text-muted mb-1"
+              >
+                Dek
+              </label>
+              <input
+                id="essay-dek"
+                type="text"
+                value={dek}
+                onChange={(e) => setDek(e.target.value)}
+                placeholder="One-line subtitle (falls back to description)"
+                className="w-full border border-rule px-4 py-2.5 text-sm focus:border-accent focus:outline-none"
+              />
+            </div>
+          </div>
+        )}
 
         <div>
           <div className="flex items-center justify-between mb-1">

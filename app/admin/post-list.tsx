@@ -13,6 +13,7 @@ interface Post {
   date: string;
   description: string;
   pinned: boolean;
+  kind: "blog" | "essay";
 }
 
 interface ProjectItem extends LiveSiteProjectItem {
@@ -150,11 +151,20 @@ export default function PostList({
                   <span className="h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
                 )}
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={
+                    post.kind === "essay"
+                      ? `/essays/${post.slug}`
+                      : `/blog/${post.slug}`
+                  }
                   className="font-medium text-ink hover:underline"
                 >
                   {post.title}
                 </Link>
+                {post.kind === "essay" && (
+                  <span className="shrink-0 border border-rule bg-wash px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted">
+                    Essay
+                  </span>
+                )}
               </div>
               <p className="text-xs text-faint mt-0.5">{post.date}</p>
             </div>

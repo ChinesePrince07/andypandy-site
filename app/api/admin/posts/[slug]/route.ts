@@ -6,8 +6,10 @@ import { savePost, deletePost, getRawPost } from "@/lib/blog";
 function flushBlogCaches(slug: string) {
   revalidateTag("posts");
   revalidatePath("/blog");
+  revalidatePath("/essays");
   revalidatePath("/feed.xml");
   revalidatePath(`/blog/${slug}`);
+  revalidatePath(`/essays/${slug}`);
 }
 
 export const dynamic = "force-dynamic";
@@ -31,10 +33,23 @@ export async function GET(
   return Response.json({
     slug,
     title: typeof fm.title === "string" ? fm.title : "",
-    date: typeof fm.date === "string" ? fm.date : "",
+    date:
+      typeof fm.date === "string"
+        ? fm.date
+        : fm.date instanceof Date
+          ? fm.date.toISOString()
+          : "",
     description: typeof fm.description === "string" ? fm.description : "",
     content: raw.content,
     pinned: fm.pinned === true,
+    kind: fm.kind === "essay" ? "essay" : "blog",
+    theme: typeof fm.theme === "string" ? fm.theme : "",
+    series: typeof fm.series === "string" ? fm.series : "",
+    seriesPart:
+      typeof fm.seriesPart === "number" && Number.isFinite(fm.seriesPart)
+        ? fm.seriesPart
+        : null,
+    dek: typeof fm.dek === "string" ? fm.dek : "",
   });
 }
 
@@ -48,16 +63,53 @@ export async function PUT(
   }
 
   const { slug } = await params;
-  const { title, date, description, content, pinned } = await req.json();
+  const {
+    title,
+    date,
+    description,
+    content,
+    pinned,
+    kind,
+    theme,
+    series,
+    seriesPart,
+    dek,
+  } = await req.json();
 
-  const pinnedLine = pinned ? "\npinned: true" : "";
+  const quote = (value: unknown) =>
+    `"${String(value ?? "").replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+  const lines = [
+    `title: ${quote(title)}`,
+    `date: ${quote(date || new Date().toISOString().split("T")[0])}`,
+    `description: ${quote(description)}`,
+  ];
+
+  if (pinned) lines.push("pinned: true");
+
+  if (kind === "essay") {
+    lines.push("kind: essay");
+
+    const essayFields = { theme, series, dek };
+    for (const [key, value] of Object.entries(essayFields)) {
+      if (typeof value === "string" && value.trim()) {
+        lines.push(`${key}: ${quote(value.trim())}`);
+      }
+    }
+
+    const hasPart =
+      typeof seriesPart === "number" ||
+      (typeof seriesPart === "string" && seriesPart.trim() !== "");
+    const part = Number(seriesPart);
+    if (hasPart && Number.isFinite(part)) {
+      lines.push(`seriesPart: ${part}`);
+    }
+  }
+
   const fileContent = `---
-title: "${(title || "").replace(/"/g, '\\"')}"
-date: "${date || new Date().toISOString().split("T")[0]}"
-description: "${(description || "").replace(/"/g, '\\"')}"${pinnedLine}
+${lines.join("\n")}
 ---
 
-${(content || "").trim()}
+${(typeof content === "string" ? content : "").trim()}
 `;
 
   try {

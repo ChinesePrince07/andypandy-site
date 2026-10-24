@@ -311,6 +311,24 @@
     color: var(--muted);
     font-style: italic;
   }
+  .essay-prose h2 {
+    scroll-margin-top: 3rem;
+  }
+  .essay-prose blockquote {
+    border: 1px solid var(--rule);
+    background: var(--accent-wash);
+    padding: 1.25rem;
+    color: var(--body);
+    font-style: normal;
+  }
+  .essay-prose .footnote-reference a {
+    border-bottom: 0;
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    color: var(--accent);
+  }
+  .essay-note p {
+    display: inline;
+  }
   .prose hr {
     border: 0;
     border-top: 3px double var(--rule);
@@ -389,6 +407,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

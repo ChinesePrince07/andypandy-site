@@ -78,12 +78,14 @@ export default function Handwritten({
   seed,
   html,
   as: Tag = "div",
+  id,
   className,
   style,
 }: {
   seed: string;
   html: string;
-  as?: "div" | "h1" | "p";
+  as?: "div" | "h1" | "h2" | "p";
+  id?: string;
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -102,6 +104,7 @@ export default function Handwritten({
   return (
     <Tag
       ref={ref as React.Ref<never>}
+      id={id}
       className={`handwritten ${className ?? ""}`}
       style={style}
       dangerouslySetInnerHTML={{ __html: html }}

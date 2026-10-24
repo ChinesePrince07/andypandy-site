@@ -24,6 +24,7 @@ export default async function AdminPage() {
         date: p.date,
         description: p.description,
         pinned: p.pinned ?? false,
+        kind: p.kind === "essay" ? "essay" : "blog",
       }))}
       projects={projects.map((p) => ({
         slug: p.slug,

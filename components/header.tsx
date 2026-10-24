@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/", label: "About", short: "About" },
   { href: "/projects", label: "Projects", short: "Apps" },
   { href: "/blog", label: "Blog", short: "Blog" },
+  { href: "/essays", label: "Essays", short: "Essays" },
   {
     href: "https://pics.andypandy.org",
     label: "Photos ↗",
@@ -25,6 +26,7 @@ function pageLabel(pathname: string): string {
   if (pathname === "/") return "The Front Page";
   if (pathname.startsWith("/projects")) return "The Directory";
   if (pathname.startsWith("/blog")) return "The Blog";
+  if (pathname.startsWith("/essays")) return "The Essays";
   if (pathname.startsWith("/experience")) return "The Record";
   if (pathname.startsWith("/education")) return "Schooling";
   if (pathname.startsWith("/travels")) return "The Itinerary";

@@ -20,7 +20,7 @@ function longDate(value: string): string {
 }
 
 export default async function BlogPage() {
-  const posts = await getAllPosts();
+  const posts = (await getAllPosts()).filter((post) => post.kind !== "essay");
 
   return (
     <div>

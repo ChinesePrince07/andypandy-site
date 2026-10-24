@@ -1,6 +1,16 @@
 import matter from "gray-matter";
-import { marked } from "marked";
+import { marked, TextRenderer } from "marked";
+import { extractFootnotes, type Footnote } from "./footnotes";
 import { r2Delete, r2GetText, r2List, r2Put } from "./r2-storage";
+
+export interface EssayHeading {
+  id: string;
+  title: string;
+}
+
+export interface RenderedFootnote extends Footnote {
+  html: string;
+}
 
 export interface Post {
   slug: string;
@@ -9,6 +19,15 @@ export interface Post {
   description: string;
   content: string;
   pinned?: boolean;
+  kind?: string;
+  theme?: string;
+  series?: string;
+  seriesPart?: number;
+  dek?: string;
+  words: number;
+  minutes: number;
+  headings?: EssayHeading[];
+  footnotes?: RenderedFootnote[];
 }
 
 const BLOG_PREFIX = "blog/";
@@ -20,6 +39,58 @@ function keyFor(slug: string): string {
 function slugFromKey(key: string): string | null {
   if (!key.startsWith(BLOG_PREFIX) || !key.endsWith(".md")) return null;
   return key.slice(BLOG_PREFIX.length, -3);
+}
+
+function stringValue(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value : undefined;
+}
+
+function dateValue(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString();
+  }
+  return "";
+}
+
+function headingSlug(value: string): string {
+  return (
+    value
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[’']/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "section"
+  );
+}
+
+function postMetadata(
+  slug: string,
+  data: Record<string, unknown>,
+  content: string,
+): Omit<Post, "content"> {
+  const description = stringValue(data.description) ?? "";
+  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+  const seriesPart =
+    typeof data.seriesPart === "number" && Number.isFinite(data.seriesPart)
+      ? data.seriesPart
+      : undefined;
+
+  return {
+    slug,
+    title: stringValue(data.title) ?? slug,
+    date: dateValue(data.date),
+    description,
+    pinned: data.pinned === true,
+    kind: stringValue(data.kind),
+    theme: stringValue(data.theme),
+    series: stringValue(data.series),
+    seriesPart,
+    dek: stringValue(data.dek) ?? description,
+    words,
+    minutes: Math.ceil(words / 230),
+  };
 }
 
 export async function getAllPosts(): Promise<Post[]> {
@@ -34,14 +105,7 @@ export async function getAllPosts(): Promise<Post[]> {
     if (!text) continue;
 
     const { data, content } = matter(text);
-    posts.push({
-      slug,
-      title: data.title || slug,
-      date: data.date || "",
-      description: data.description || "",
-      content,
-      pinned: data.pinned === true,
-    });
+    posts.push({ ...postMetadata(slug, data, content), content });
   }
 
   return posts.sort((a, b) => {
@@ -56,6 +120,13 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   if (!text) return null;
 
   const { data, content } = matter(text);
+  const metadata = postMetadata(slug, data, content);
+  const extracted =
+    metadata.kind === "essay"
+      ? extractFootnotes(content)
+      : { body: content, notes: [] };
+  const headings: EssayHeading[] = [];
+  const headingCounts = new Map<string, number>();
   const renderer = new marked.Renderer();
   renderer.image = ({ href, title, text }) => {
     const isVideo = /\.(mp4|mov|webm|ogg)(\?.*)?$/i.test(href || "");
@@ -66,18 +137,37 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     const t = title ? ` title="${title}"` : "";
     return `<img src="${href}"${alt}${t} style="max-width: 50%; height: auto;" />`;
   };
-  const rendered = await marked(content, {
+  renderer.heading = function ({ tokens, depth }) {
+    const html = this.parser.parseInline(tokens);
+    if (metadata.kind !== "essay" || depth !== 2) {
+      return `<h${depth}>${html}</h${depth}>\n`;
+    }
+
+    const title = this.parser.parseInline(tokens, new TextRenderer());
+    const baseId = headingSlug(title);
+    const count = (headingCounts.get(baseId) ?? 0) + 1;
+    headingCounts.set(baseId, count);
+    const id = count === 1 ? baseId : `${baseId}-${count}`;
+    headings.push({ id, title });
+    return `<h2 id="${id}">${html}</h2>\n`;
+  };
+  const rendered = await marked(extracted.body, {
     gfm: true,
     breaks: false,
     renderer,
   });
+  const footnotes = await Promise.all(
+    extracted.notes.map(async (note) => ({
+      ...note,
+      html: await marked(note.content, { gfm: true, breaks: false }),
+    })),
+  );
 
   return {
-    slug,
-    title: data.title || slug,
-    date: data.date || "",
-    description: data.description || "",
+    ...metadata,
     content: rendered,
+    headings,
+    footnotes,
   };
 }
 

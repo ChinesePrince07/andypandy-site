@@ -15,10 +15,11 @@ export async function GET() {
   });
 
   for (const post of posts) {
+    const section = post.kind === "essay" ? "essays" : "blog";
     feed.item({
       title: post.title,
       description: post.description,
-      url: `${SITE_URL}/blog/${post.slug}`,
+      url: `${SITE_URL}/${section}/${post.slug}`,
       date: post.date,
     });
   }

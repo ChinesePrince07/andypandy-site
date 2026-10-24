@@ -10,6 +10,8 @@ export async function POST(req: NextRequest) {
 
   revalidatePath("/blog", "page");
   revalidatePath("/blog/[slug]", "page");
+  revalidatePath("/essays", "page");
+  revalidatePath("/essays/[slug]", "page");
   revalidatePath("/feed.xml", "page");
 
   return Response.json({ revalidated: true });

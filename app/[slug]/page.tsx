@@ -13,7 +13,7 @@ export default async function SlugRedirect({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (post) {
-    redirect(`/blog/${slug}/`);
+    redirect(`/${post.kind === "essay" ? "essays" : "blog"}/${slug}/`);
   }
 
   // Not a blog post — return 404
