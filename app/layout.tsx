@@ -66,19 +66,6 @@ export default function RootLayout({
         />
       </head>
       <body className="relative min-h-screen bg-paper text-ink antialiased">
-        {/* Paper light. Kept in its own clipping layer so the sticky
-            dateline below still resolves against the viewport. */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div
-            data-glow
-            className="absolute left-0 top-0 -ml-[500px] -mt-[500px] h-[1000px] w-[1000px] rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, var(--glow), transparent 64%)",
-            }}
-          />
-        </div>
-
         <div className="relative z-[2] flex min-h-screen flex-col">
           <Header />
           <div className="flex flex-1 items-stretch">

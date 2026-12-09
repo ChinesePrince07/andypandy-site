@@ -20,7 +20,7 @@ export default function Portrait({
   config: FrontPageConfig;
 }) {
   return (
-    <aside data-reveal className="shrink-0" style={{ width: size, marginTop: 4 }}>
+    <aside className="shrink-0" style={{ width: size, marginTop: 4 }}>
       <div
         data-tilt
         className="relative overflow-hidden bg-paper"

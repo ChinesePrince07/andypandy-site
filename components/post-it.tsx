@@ -39,7 +39,7 @@ export default function PostIt({ className = "", mini = false }: { className?: s
           <>
             <span className="hand block text-[13px] leading-[1.1]">guess today&apos;s composer</span>
             <span className="hand mt-1 block whitespace-nowrap text-[11.5px] underline decoration-1 underline-offset-2">
-              Composerdle&nbsp;&rarr;
+              Composerdle
             </span>
           </>
         ) : (
@@ -49,7 +49,7 @@ export default function PostIt({ className = "", mini = false }: { className?: s
               a new piece every day &#9835;
             </span>
             <span className="hand mt-2 block text-[17px] underline decoration-[1.5px] underline-offset-[3px]">
-              play Composerdle &rarr;
+              play Composerdle
             </span>
           </>
         )}

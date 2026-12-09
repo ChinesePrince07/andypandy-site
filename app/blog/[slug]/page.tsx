@@ -60,7 +60,7 @@ export default async function BlogPostPage({
             href="/blog"
             className="text-faint transition-colors hover:text-accent"
           >
-            &larr; The blog
+            Back to the blog
           </Link>
           {admin && (
             <Link
@@ -72,27 +72,22 @@ export default async function BlogPostPage({
           )}
         </div>
 
-        <div data-reveal className="kicker mt-8">
-          Dispatch
-        </div>
         <Handwritten
           as="h1"
           seed={`${slug}:title`}
           html={escapeHtml(post.title)}
-          className="headline hand mt-2.5 max-w-[900px]"
+          className="headline hand mt-8 max-w-[900px]"
           style={{ fontSize: "clamp(40px, 6.2vw, 74px)", lineHeight: 1.05 }}
         />
         <p
-          data-reveal
           className="mono mt-4 text-[10px] uppercase tracking-[0.14em] text-faint"
         >
           <time dateTime={post.date}>{dateline(post.date)}</time>
-          {" · "}
-          {post.words.toLocaleString()} words · {post.minutes} min read
+          {", "}
+          {post.words.toLocaleString()} words, {post.minutes} min read
         </p>
         {post.description && (
           <p
-            data-reveal
             className="mt-4 max-w-[700px] text-lg italic leading-relaxed text-muted"
           >
             {post.description}

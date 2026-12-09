@@ -29,11 +29,11 @@ export default async function AppsPage() {
       {sorted.length === 0 ? (
         <p className="text-sm text-muted">No builds yet. Run <code>deploy-ios.sh</code> on your Mac.</p>
       ) : (
-        <ul className="space-y-4">
+        <ul className="divide-y divide-rule border-y border-rule">
           {sorted.map((app) => {
             const installUrl = `itms-services://?action=download-manifest&url=https://andypandy.org/api/ios/${app.slug}/manifest.plist`
             return (
-              <li key={app.slug} className="border border-rule p-4 ">
+              <li key={app.slug} className="py-4">
                 <div className="flex items-center gap-3">
                   {app.iconKey && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -42,12 +42,15 @@ export default async function AppsPage() {
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{app.appName}</p>
                     <p className="text-xs text-muted">
-                      v{app.version} ({app.build}) · {formatSize(app.sizeBytes)} ·{' '}
-                      {new Date(app.uploadedAt).toLocaleString('en-HK', {
-                        timeZone: 'Asia/Hong_Kong',
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      })}
+                      {[
+                        `v${app.version} (${app.build})`,
+                        formatSize(app.sizeBytes),
+                        new Date(app.uploadedAt).toLocaleString('en-HK', {
+                          timeZone: 'Asia/Hong_Kong',
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        }),
+                      ].filter(Boolean).join(', ')}
                     </p>
                   </div>
                 </div>

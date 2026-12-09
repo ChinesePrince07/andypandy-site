@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const INTRO =
-  "Longer pieces on questions I can't stop turning over. Slower than the blog; each one is finished before it goes up.";
+  "I take more time with these essays than with blog posts, returning to questions I can’t stop turning over.";
 
 function longDate(value: string): string {
   const date = new Date(value);
@@ -69,10 +69,10 @@ export default async function EssaysPage({
             <Link
               href="/essays"
               aria-current={!activeTheme ? "page" : undefined}
-              className={`mono inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+              className={`mono inline-flex min-h-11 items-center border-b px-3 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors ${
                 !activeTheme
-                  ? "border-ink bg-ink text-paper"
-                  : "border-rule text-muted hover:border-ink hover:text-ink"
+                  ? "border-accent text-accent"
+                  : "border-transparent text-muted hover:border-rule hover:text-ink"
               }`}
             >
               All
@@ -84,10 +84,10 @@ export default async function EssaysPage({
                   key={theme}
                   href={{ pathname: "/essays", query: { theme } }}
                   aria-current={active ? "page" : undefined}
-                  className={`mono inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                  className={`mono inline-flex min-h-11 items-center border-b px-3 py-2 text-[10px] uppercase tracking-[0.14em] transition-colors ${
                     active
-                      ? "border-ink bg-ink text-paper"
-                      : "border-rule text-muted hover:border-ink hover:text-ink"
+                      ? "border-accent text-accent"
+                      : "border-transparent text-muted hover:border-rule hover:text-ink"
                   }`}
                 >
                   {theme}
@@ -140,8 +140,8 @@ export default async function EssaysPage({
                     </p>
                   )}
                   <p className="mono mt-3 text-[10px] uppercase tracking-[0.12em] text-muted">
-                    {essay.words.toLocaleString()} words · {essay.minutes} min
-                    {essay.theme ? ` · ${essay.theme}` : ""}
+                    {essay.words.toLocaleString()} words, {essay.minutes} min
+                    {essay.theme ? `, ${essay.theme}` : ""}
                   </p>
                 </li>
               ))}
@@ -163,12 +163,9 @@ export default async function EssaysPage({
               />
               <Link
                 href={`/essays/${pinnedEssay.slug}`}
-                className="mt-3 block border border-rule bg-wash p-5 transition-colors hover:border-accent"
+                className="mt-3 block border-t border-rule pt-3 transition-colors hover:text-accent"
               >
-                <span className="mono text-[9px] uppercase tracking-[0.16em] text-accent">
-                  Recommended
-                </span>
-                <span className="headline mt-2 block text-[25px] leading-tight">
+                <span className="headline block text-[25px] leading-tight">
                   {pinnedEssay.title}
                 </span>
                 {(pinnedEssay.dek || pinnedEssay.description) && (
@@ -194,7 +191,7 @@ export default async function EssaysPage({
               href="/feed.xml"
               className="mono mt-3 inline-block border-b border-accent pb-px text-[10px] uppercase tracking-[0.16em] text-accent"
             >
-              Follow the RSS feed &#8599;
+              Follow the RSS feed
             </Link>
           </section>
         </aside>

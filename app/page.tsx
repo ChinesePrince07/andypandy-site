@@ -75,13 +75,13 @@ const SUMMER_COURSES = [
   {
     school: "University of Chicago",
     detail: "PHIL 20218 — Philosophy of Life and Death",
-    grade: "A · 4.0",
+    grade: "A (4.0)",
     logo: "/logos/uchicago.svg",
   },
   {
     school: "Portland State University",
     detail: "INTL 404 — field research credit",
-    grade: "A · 4.0",
+    grade: "A (4.0)",
     logo: "/logos/psu.svg",
   },
 ];
@@ -124,7 +124,7 @@ export default async function FrontPage() {
   // The ledger is derived, not written down twice — it cannot drift from
   // what the directory and the notebook actually contain.
   const spec = [
-    { k: "Base", v: "Hong Kong → Berkeley" },
+    { k: "Base", v: "Hong Kong to Berkeley" },
     { k: "Builds", v: `${projects.length} projects, ${live.length} live` },
     {
       k: "Writing",
@@ -146,14 +146,11 @@ export default async function FrontPage() {
   const mainBlocks: Record<string, React.ReactNode> = {
     about: (
       <div key="about" data-block="about" data-block-hidden={hiddenAttr("about")}>
-        <div data-reveal className="kicker">
+        <h2 className="headline hand text-[19px] leading-tight text-accent">
           <Copy k="about.kicker" config={frontPage} />
-        </div>
-        <div data-rule className="rule-bar mt-1.5" />
-        <div
-          data-reveal
-          className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-body"
-        >
+        </h2>
+        <div className="rule-bar mt-1.5" />
+        <div className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-body">
           {about.bio.map((paragraph, i) => (
             <p key={i} className={i === 0 ? "dropcap overflow-hidden" : ""}>
               {paragraph}
@@ -161,10 +158,10 @@ export default async function FrontPage() {
           ))}
         </div>
 
-        <div data-reveal className="kicker mt-3">
+        <h2 className="headline hand mt-3 text-[19px] leading-tight text-accent">
           Selected honours
-        </div>
-        <div data-rule className="rule-bar mt-1.5" />
+        </h2>
+        <div className="rule-bar mt-1.5" />
         {HONOURS.map((h) => (
           <div
             key={h.what}
@@ -182,10 +179,10 @@ export default async function FrontPage() {
     ),
     spec: (
       <div key="spec" data-block="spec" data-block-hidden={hiddenAttr("spec")}>
-        <div data-reveal className="kicker">
+        <h2 className="headline hand text-[19px] leading-tight text-accent">
           <Copy k="spec.kicker" config={frontPage} />
-        </div>
-        <div data-rule className="rule-bar mt-1.5" />
+        </h2>
+        <div className="rule-bar mt-1.5" />
         {spec.map((row) => (
           <div
             key={row.k}
@@ -208,10 +205,10 @@ export default async function FrontPage() {
         data-block="schooling"
         data-block-hidden={hiddenAttr("schooling")}
       >
-        <div data-reveal className="kicker">
+        <h2 className="headline hand text-[19px] leading-tight text-accent">
           <Copy k="schooling.kicker" config={frontPage} />
-        </div>
-        <div data-rule className="rule-bar mt-1.5" />
+        </h2>
+        <div className="rule-bar mt-1.5" />
         {about.education.map((entry) => (
           <Link
             key={entry.school}
@@ -235,11 +232,10 @@ export default async function FrontPage() {
                 )}
               </div>
               <div className="mono text-[8.5px] uppercase tracking-[0.14em] text-faint">
-                {entry.year} &middot; {entry.location}
+                {entry.year}, {entry.location}
               </div>
               {entry.school === CURRENT_SCHOOL && (
-                <div className="mono mt-0.5 flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.14em] text-accent">
-                  <span className="h-1 w-1 rounded-full bg-accent animate-pulse-dot" />
+                <div className="mono mt-0.5 text-[8.5px] uppercase tracking-[0.14em] text-accent">
                   Currently attending
                 </div>
               )}
@@ -247,9 +243,7 @@ export default async function FrontPage() {
           </Link>
         ))}
 
-        <div className="mono mt-2 text-[8px] uppercase tracking-[0.16em] text-faint">
-          Summer courses
-        </div>
+        <h3 className="mt-2 text-[13px] text-muted">Summer courses</h3>
         {SUMMER_COURSES.map((c) => (
           <div
             key={c.school}
@@ -279,10 +273,10 @@ export default async function FrontPage() {
         data-block="correspondence"
         data-block-hidden={hiddenAttr("correspondence")}
       >
-        <div data-reveal className="kicker">
+        <h2 className="headline hand text-[19px] leading-tight text-accent">
           <Copy k="correspondence.kicker" config={frontPage} />
-        </div>
-        <div data-rule className="rule-bar mt-1.5" />
+        </h2>
+        <div className="rule-bar mt-1.5" />
         {LINKS.map((link) => (
           <a
             key={link.label}
@@ -309,16 +303,14 @@ export default async function FrontPage() {
           href="https://pics.andypandy.org"
           target="_blank"
           rel="noopener noreferrer"
-          data-reveal
-          className="block border border-rule px-3 py-2 transition-colors hover:border-accent"
+          className="block border-t border-rule pt-2 transition-colors hover:text-accent"
         >
-          <div className="label text-[9px]">
+          <h2 className="headline hand text-[19px] leading-tight text-accent">
             <Copy k="pictures.kicker" config={frontPage} />
-          </div>
-          <div className="headline mt-0.5 text-[17px]">
-            <Copy k="pictures.title" config={frontPage} />{" "}
-            <span className="text-[13px] text-accent">&#8599;</span>
-          </div>
+          </h2>
+          <span className="mt-1 block text-[15px]">
+            <Copy k="pictures.title" config={frontPage} />
+          </span>
         </a>
       </div>
     ),
@@ -337,11 +329,10 @@ export default async function FrontPage() {
         >
           <div className="flex items-start justify-between gap-6 sm:gap-12">
             <div className="min-w-0">
-              <div data-reveal className="kicker">
+              <div className="kicker">
                 <Copy k="hero.kicker" config={frontPage} />
               </div>
               <h1
-                data-reveal
                 data-parallax="0.04"
                 className="headline hand mt-1.5"
                 style={{
@@ -353,7 +344,6 @@ export default async function FrontPage() {
                 <Copy k="hero.title" config={frontPage} />
               </h1>
               <p
-                data-reveal
                 className="headline hand mt-1.5 max-w-[640px]"
                 style={{
                   fontSize: "clamp(18px, 1.85vw, 22px)",
@@ -364,23 +354,21 @@ export default async function FrontPage() {
                 <Copy k="hero.tagline" config={frontPage} />
               </p>
               <div
-                data-reveal
                 className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
               >
                 <span className="mono flex items-center gap-2.5 text-[10px]">
-                  <span className="shrink-0 bg-accent px-2 py-0.5 uppercase tracking-[0.14em] text-paper">
+                  <span className="shrink-0 text-muted">
                     <Copy k="hero.badge" config={frontPage} />
                   </span>
                   <TypingRoles />
                 </span>
-                <span className="mono flex items-center gap-[7px] text-[9.5px] uppercase tracking-[0.14em] text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
+                <span className="mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
                   <Copy k="hero.status" config={frontPage} />
                 </span>
               </div>
             </div>
 
-            <PostIt className="-mb-10 ml-auto mr-3 hidden shrink-0 origin-top-right scale-[0.82] md:block" />
+            <PostIt className="ml-auto mr-3 hidden shrink-0 origin-top-right scale-[0.82] md:block" />
 
             {(!isHidden("portrait", frontPage) || admin) && (
               <div
@@ -398,7 +386,7 @@ export default async function FrontPage() {
                 className="sm:hidden"
               >
                 <Portrait size={92} config={frontPage} />
-                <PostIt mini className="-mb-14 ml-auto mt-3" />
+                <PostIt mini className="ml-auto mt-3" />
               </div>
             )}
           </div>
@@ -431,10 +419,10 @@ export default async function FrontPage() {
         >
           {(!isHidden("notebook", frontPage) || admin) && (
             <>
-              <div data-reveal className="kicker">
+              <h2 className="headline hand text-[19px] leading-tight text-accent">
                 <Copy k="notebook.kicker" config={frontPage} />
-              </div>
-              <div data-rule className="rule-bar mt-1.5" />
+              </h2>
+              <div className="rule-bar mt-1.5" />
 
               <div className="relative mt-1 pl-4">
                 {/* the spine */}
@@ -443,7 +431,6 @@ export default async function FrontPage() {
                   <Link
                     key={e.slug}
                     href={`/experience/${e.slug}`}
-                    data-reveal
                     className="relative block border-b border-hairline py-2 transition-colors hover:text-accent"
                   >
                     <span className="absolute -left-4 top-[13px] h-[7px] w-[7px] rounded-full border border-paper bg-accent" />
@@ -456,9 +443,6 @@ export default async function FrontPage() {
                     </span>
                     <span className="headline mt-0.5 flex items-baseline gap-2 text-[19px] leading-[1.1]">
                       {e.role}
-                      <span className="mono shrink-0 text-[9px] text-accent">
-                        &rarr;
-                      </span>
                     </span>
                     <span className="mt-1 block line-clamp-2 text-[12.5px] leading-snug text-body-soft">
                       {e.note}
@@ -492,38 +476,31 @@ export default async function FrontPage() {
           className="border-t border-rule py-6 lg:hidden"
         >
           <div
-            data-reveal
-            className="mono mx-4 flex items-baseline justify-between text-[9px] uppercase tracking-[0.2em]"
+            className="mono mx-4 flex items-baseline justify-between text-[9px]"
           >
-            <span className="text-accent">
+            <h2 className="headline hand text-[19px] leading-tight text-accent">
               <Copy k="livestrip.kicker" config={frontPage} />
-            </span>
-            <span className="text-faint">{live.length} — swipe</span>
+            </h2>
+            <span className="text-faint">{live.length} live</span>
           </div>
-          <div data-rule className="rule-bar mx-4 mt-2" />
-          <div className="mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1">
-            {live.map((project, i) => (
+          <div className="rule-bar mx-4 mt-2" />
+          <div className="mt-3 flex snap-x snap-mandatory overflow-x-auto px-4 pb-1">
+            {live.map((project) => (
               <a
                 key={project.slug}
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[118px] w-[188px] shrink-0 snap-start flex-col gap-1.5 border border-rule p-3 active:border-accent active:bg-wash"
+                className="flex w-[188px] shrink-0 snap-start flex-col gap-1.5 border-r border-hairline px-3 first:pl-0 last:border-r-0 hover:text-accent"
               >
-                <div className="mono flex items-baseline justify-between text-[9px] tracking-[0.14em] text-accent">
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="uppercase text-faint">
-                    {project.tags[project.tags.length - 1]}
-                  </span>
-                </div>
                 <div className="headline text-[20px] leading-tight">
                   {project.name}
                 </div>
                 <p className="flex-1 text-[12.5px] leading-snug text-body-soft">
                   {project.description}
                 </p>
-                <div className="mono text-[9px] tracking-[0.08em] text-accent">
-                  Open &#8599;
+                <div className="mono text-[9px] tracking-[0.08em] text-faint">
+                  {project.tags.at(-1)}
                 </div>
               </a>
             ))}

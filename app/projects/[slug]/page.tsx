@@ -83,26 +83,22 @@ export default async function ProjectPage({
           href="/projects"
           className="mono text-[10px] uppercase tracking-[0.16em] text-faint transition-colors hover:text-accent"
         >
-          &larr; The directory
+          Back to projects
         </Link>
 
-        <div data-reveal className="kicker mt-8">
-          {project.tags.join(" · ")}
-        </div>
         <h1
-          data-reveal
-          className="headline mt-2.5 flex items-baseline gap-4"
+          className="headline mt-8 flex items-baseline gap-4"
           style={{ fontSize: "clamp(34px, 5.4vw, 64px)", lineHeight: 1.02 }}
         >
           <span aria-hidden="true">{project.emoji}</span>
           {project.name}
         </h1>
-        <p data-reveal className="mt-3 max-w-[700px] text-lg italic text-muted">
+        <p className="mt-3 max-w-[700px] text-lg italic text-muted">
           {project.description}
         </p>
+        <p className="mono mt-3 text-[10px] text-muted">{project.tags.join(", ")}</p>
 
         <div
-          data-reveal
           className="mono mt-5 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[0.16em]"
         >
           <a
@@ -111,7 +107,7 @@ export default async function ProjectPage({
             rel="noopener noreferrer"
             className="border-b border-accent pb-px text-accent"
           >
-            Source &#8599;
+            Source
           </a>
           {project.demo && (
             <a
@@ -120,7 +116,7 @@ export default async function ProjectPage({
               rel="noopener noreferrer"
               className="border-b border-accent pb-px text-accent"
             >
-              Live demo &#8599;
+              Live demo
             </a>
           )}
           {project.appStore && (
@@ -130,7 +126,7 @@ export default async function ProjectPage({
               rel="noopener noreferrer"
               className="border-b border-accent pb-px text-accent"
             >
-              App Store &#8599;
+              App Store
             </a>
           )}
         </div>
