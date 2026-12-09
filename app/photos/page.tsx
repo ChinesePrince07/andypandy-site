@@ -19,6 +19,9 @@ export default async function PhotosPage() {
           <h1 className="headline" style={{ fontSize: "clamp(40px, 6vw, 74px)" }}>
             Photos
           </h1>
+          <p className="mt-3 text-muted ">
+            Moments captured.
+          </p>
         </div>
         {admin && (
           <Link
@@ -31,7 +34,11 @@ export default async function PhotosPage() {
       </div>
 
       {photos.length === 0 ? (
-        <p className="border-t border-rule py-8 text-faint">No photos yet.</p>
+        <div className="border border-dashed border-rule p-12 text-center ">
+          <p className="text-faint ">
+            No photos yet.
+          </p>
+        </div>
       ) : (
         <div className="columns-2 sm:columns-3 gap-3 space-y-3">
           {photos.map((photo) => (

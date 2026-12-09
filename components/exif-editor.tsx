@@ -184,7 +184,7 @@ export default function ExifEditor({ photo, isAdmin }: ExifEditorProps) {
   if (editing) {
     return (
       <div className="space-y-4">
-        <div className="space-y-3 border-t border-rule pt-4">
+        <div className="border border-rule bg-paper p-5 space-y-3 ">
           <div className="flex items-center justify-between mb-1">
             <h3 className="mono text-[9.5px] uppercase tracking-[0.14em] text-faint ">
               Edit Details
@@ -273,7 +273,7 @@ export default function ExifEditor({ photo, isAdmin }: ExifEditorProps) {
   // View mode
   return (
     <div className="space-y-4">
-      <div className="space-y-2 border-t border-rule pt-4">
+      <div className="border border-rule bg-paper p-5 space-y-2 ">
         <div className="flex items-center justify-between mb-3">
           <h3 className="mono text-[9.5px] uppercase tracking-[0.14em] text-faint ">
             Details

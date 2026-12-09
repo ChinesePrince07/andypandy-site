@@ -36,7 +36,7 @@ export default async function PhotoDetailPage({
     photo.focal_length ? `${photo.focal_length}mm` : null,
   ]
     .filter(Boolean)
-    .join(", ");
+    .join("  ·  ");
 
   return (
     <div className="space-y-8 px-4 py-10 sm:px-11">
@@ -44,8 +44,11 @@ export default async function PhotoDetailPage({
       <div className="flex items-center justify-between">
         <Link
           href="/photos"
-          className="text-sm text-faint transition-colors hover:text-muted"
+          className="inline-flex items-center gap-1.5 text-sm text-faint transition-colors hover:text-muted"
         >
+          <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
           Back to photos
         </Link>
       </div>

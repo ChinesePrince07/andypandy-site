@@ -393,7 +393,7 @@ export default function DetailEditor({
               <button onClick={closeCrop} className="cursor-pointer text-[11px] uppercase tracking-[0.12em] text-faint hover:text-accent">✕ Close</button>
             </div>
 
-            <p className="text-[10px] text-faint uppercase tracking-[0.1em] mb-2">Drag to pan and use the slider to zoom.</p>
+            <p className="text-[10px] text-faint uppercase tracking-[0.1em] mb-2">Drag to pan · Zoom slider below</p>
 
             {/* Canvas — WYSIWYG: what you see = what gets saved */}
             <canvas
