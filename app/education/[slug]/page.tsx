@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!entry) return {};
   return {
     title: entry.school,
-    description: `${entry.year} · ${entry.location}`,
+    description: `${entry.year}, ${entry.location}`,
   };
 }
 
@@ -46,19 +46,18 @@ export default async function EducationPage({
           href="/"
           className="mono text-[10px] uppercase tracking-[0.16em] text-faint transition-colors hover:text-accent"
         >
-          &larr; The front page
+          Back to the front page
         </Link>
 
-        <div data-reveal className="mt-8 flex items-center gap-4">
+        <div className="mt-8 flex items-center gap-4">
           <OrgMark
             name={entry.school}
             src={SCHOOL_LOGOS[entry.school] ?? entry.logo}
             size={52}
           />
           <div className="min-w-0">
-            <div className="kicker">Schooling</div>
             <h1
-              className="headline mt-1"
+              className="headline"
               style={{ fontSize: "clamp(30px, 4.6vw, 52px)", lineHeight: 1.04 }}
             >
               {entry.school}
@@ -66,10 +65,9 @@ export default async function EducationPage({
           </div>
         </div>
         <p
-          data-reveal
           className="mono mt-4 text-[10px] uppercase tracking-[0.14em] text-faint"
         >
-          {entry.year} &middot; {entry.location}
+          {entry.year}, {entry.location}
         </p>
       </header>
 
@@ -77,19 +75,19 @@ export default async function EducationPage({
         {entry.body?.length ? (
           <div className="prose max-w-[760px]">
             {entry.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>{paragraph.replaceAll(" · ", " / ")}</p>
             ))}
           </div>
         ) : (
           <p className="max-w-[760px] italic text-muted">
-            Nothing written up yet.
+            I haven’t written about this school yet.
           </p>
         )}
 
         {media.length > 0 && (
           <div className="mt-10 max-w-[900px]">
-            <div className="kicker">Plates</div>
-            <div data-rule className="rule-bar mt-2" />
+            <h2 className="headline hand text-[19px] text-accent">Plates</h2>
+            <div className="rule-bar mt-2" />
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               {media.map((m) => (
                 <figure key={m.src}>

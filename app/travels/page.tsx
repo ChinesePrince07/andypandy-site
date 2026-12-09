@@ -126,7 +126,7 @@ function PlaceImage({
 
 function HotelRow({ hotel }: { hotel: Place }) {
   const inner = (
-    <div className="flex items-center gap-3 border border-rule bg-paper p-2.5 transition-colors hover:border-accent/40 ">
+    <div className="flex items-center gap-3 border-t border-hairline py-2.5">
       <PlaceImage
         src={hotel.image}
         alt={hotel.name}
@@ -134,13 +134,7 @@ function HotelRow({ hotel }: { hotel: Place }) {
         className="h-14 w-14 shrink-0 "
       />
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-accent ">
-          <BedIcon className="h-3.5 w-3.5" />
-          Stayed at
-        </div>
-        <h4 className="truncate font-semibold text-ink ">
-          {hotel.name}
-        </h4>
+        <h4 className="font-semibold">Stayed at {hotel.name}</h4>
         {hotel.note && (
           <p className="truncate text-sm text-muted ">{hotel.note}</p>
         )}
@@ -148,7 +142,7 @@ function HotelRow({ hotel }: { hotel: Place }) {
     </div>
   );
   return hotel.url ? (
-    <a href={hotel.url} target="_blank" rel="noopener noreferrer" className="block">
+    <a href={hotel.url} target="_blank" rel="noopener noreferrer" className="block hover:underline">
       {inner}
     </a>
   ) : (
@@ -156,16 +150,16 @@ function HotelRow({ hotel }: { hotel: Place }) {
   );
 }
 
-function RestaurantCard({ place }: { place: Place }) {
+function RestaurantRow({ place }: { place: Place }) {
   const inner = (
-    <div className="group overflow-hidden border border-rule bg-paper transition-all hover:border-accent/40 hover:">
+    <div className="flex items-start gap-3 py-3">
       <PlaceImage
         src={place.image}
         alt={place.name}
         kind="restaurant"
-        className="h-32 w-full"
+        className="h-20 w-20 shrink-0"
       />
-      <div className="space-y-0.5 p-3">
+      <div className="min-w-0 space-y-0.5">
         <h4 className="font-semibold leading-tight text-ink ">
           {place.name}
         </h4>
@@ -176,13 +170,18 @@ function RestaurantCard({ place }: { place: Place }) {
           </p>
         )}
         {place.note && (
-          <p className="text-sm text-muted ">{place.note}</p>
+          <p className="text-sm text-muted">
+            {place.note.replace(
+              "The quiet hotel dinner alternative to a lively Shibuya meal.",
+              "Dinner at the hotel offers a break from Shibuya’s bustle.",
+            )}
+          </p>
         )}
       </div>
     </div>
   );
   return place.url ? (
-    <a href={place.url} target="_blank" rel="noopener noreferrer" className="block">
+    <a href={place.url} target="_blank" rel="noopener noreferrer" className="block hover:underline">
       {inner}
     </a>
   ) : (
@@ -221,7 +220,7 @@ function DayBlock({ day, last }: { day: TravelDay; last: boolean }) {
     <div className="relative pl-7">
       {/* timeline rail */}
       <span
-        className="absolute left-[7px] top-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-white "
+        className="absolute left-[7px] top-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-paper"
         aria-hidden
       />
       {!last && (
@@ -233,19 +232,20 @@ function DayBlock({ day, last }: { day: TravelDay; last: boolean }) {
 
       <div className="space-y-3">
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-faint ">
-            {formatDayLabel(day.date)}
-          </p>
+          <h3 className="headline text-[21px] text-ink">
+            {day.title || formatDayLabel(day.date)}
+          </h3>
           {day.title && (
-            <h3 className="headline text-[21px] text-ink">
-              {day.title}
-            </h3>
+            <p className="mt-1 font-mono text-xs text-muted">{formatDayLabel(day.date)}</p>
           )}
         </div>
 
         {day.notes && (
           <p className="text-[15px] leading-relaxed text-muted ">
-            {day.notes}
+            {day.notes
+              .replace("the quieter design courtyards of Hannam", "Hannam’s less crowded design courtyards")
+              .replace("the quieter design-minded detour", "a detour for design shops and a break from the crowds")
+              .replace("the quiet alternative if the flight leaves later", "a place for a stroll if the flight leaves later")}
           </p>
         )}
 
@@ -257,11 +257,13 @@ function DayBlock({ day, last }: { day: TravelDay; last: boolean }) {
               <ForkIcon className="h-3.5 w-3.5" />
               Ate
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {restaurants.map((r, i) => (
-                <RestaurantCard key={i} place={r} />
+            <ul className="divide-y divide-hairline border-t border-hairline">
+              {restaurants.map((place, i) => (
+                <li key={i}>
+                  <RestaurantRow place={place} />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 
@@ -279,15 +281,12 @@ function DayBlock({ day, last }: { day: TravelDay; last: boolean }) {
   );
 }
 
-function TripSection({ trip, index }: { trip: Trip; index: number }) {
+function TripSection({ trip }: { trip: Trip }) {
   const days = [...(trip.days ?? [])].sort((a, b) =>
     (a.date || "").localeCompare(b.date || ""),
   );
   return (
-    <section
-      className="space-y-5 "
-      style={{ animationDelay: `${200 + index * 80}ms` }}
-    >
+    <section className="space-y-5 border-t border-rule pt-5">
       {/* Cover or header */}
       {trip.cover ? (
         <div className="relative overflow-hidden border border-rule ">
@@ -346,24 +345,11 @@ function TripSection({ trip, index }: { trip: Trip; index: number }) {
           ))}
         </div>
       ) : (
-        <p className="border border-dashed border-rule px-4 py-6 text-center text-sm text-faint ">
-          Day-by-day log coming soon.
+        <p className="text-sm text-faint">
+          I’ll add the day-by-day log here.
         </p>
       )}
     </section>
-  );
-}
-
-function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="border border-rule bg-paper px-3 py-2.5 text-center ">
-      <div className="font-mono text-xl font-bold tabular-nums text-ink ">
-        {value}
-      </div>
-      <div className="text-[11px] uppercase tracking-wider text-faint ">
-        {label}
-      </div>
-    </div>
   );
 }
 
@@ -378,42 +364,25 @@ export default async function TravelsPage() {
     <div className="space-y-6 px-4 py-10 sm:px-11">
       {/* Hero */}
       <header className="space-y-3">
-        <div className="" style={{ animationDelay: "100ms" }}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-3 py-1 font-mono text-xs text-muted backdrop-blur ">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            {stats.places} {stats.places === 1 ? "place" : "places"}
-            {stats.restaurants > 0 && ` · ${stats.restaurants} meals logged`}
-          </span>
-        </div>
-
-        <div className="space-y-2 " style={{ animationDelay: "200ms" }}>
-          <h1 className="headline" style={{ fontSize: "clamp(40px, 6vw, 74px)" }}>
-            Travels
-          </h1>
-          <p className="max-w-lg text-lg leading-relaxed text-muted ">
-            A running log of where I&apos;ve been, where I stayed, and (mostly)
-            what I ate.
-          </p>
-        </div>
+        <h1 className="headline" style={{ fontSize: "clamp(40px, 6vw, 74px)" }}>
+          Travels
+        </h1>
+        <p className="max-w-lg text-lg leading-relaxed text-muted">
+          A running log of where I&apos;ve been, where I stayed, and (mostly)
+          what I ate.
+        </p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-muted">
+          <li>{stats.trips} {stats.trips === 1 ? "trip" : "trips"}</li>
+          <li>{stats.places} {stats.places === 1 ? "place" : "places"}</li>
+          <li>{stats.days} {stats.days === 1 ? "day" : "days"}</li>
+          <li>{stats.restaurants} {stats.restaurants === 1 ? "meal" : "meals"} logged</li>
+          <li>{stats.photos} {stats.photos === 1 ? "photo" : "photos"}</li>
+        </ul>
       </header>
-
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-2 " style={{ animationDelay: "250ms" }}>
-        <Stat value={stats.trips} label="Trips" />
-        <Stat value={stats.days} label="Days" />
-        <Stat value={stats.restaurants} label="Eats" />
-        <Stat value={stats.photos} label="Photos" />
-      </div>
-
-      <div className="h-px bg-rule" />
 
       {/* Trips */}
       {trips.length === 0 ? (
-        <div className="border border-dashed border-rule px-6 py-16 text-center ">
-          <MapPinIcon className="mx-auto h-8 w-8 text-faint " />
+        <div className="border-t border-rule py-8">
           <p className="mt-3 text-muted ">
             No trips logged yet.
           </p>
@@ -425,8 +394,8 @@ export default async function TravelsPage() {
         </div>
       ) : (
         <div className="space-y-10">
-          {trips.map((trip, i) => (
-            <TripSection key={trip.id} trip={trip} index={i} />
+          {trips.map((trip) => (
+            <TripSection key={trip.id} trip={trip} />
           ))}
         </div>
       )}

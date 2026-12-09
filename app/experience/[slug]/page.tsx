@@ -35,6 +35,9 @@ export default async function ExperiencePage({
     isAdmin(),
   ]);
   if (!e) notFound();
+  const body = e.body.map((paragraph) =>
+    paragraph.replace("my first real lesson in asking", "my first lesson in asking"),
+  );
 
   return (
     <article>
@@ -43,13 +46,10 @@ export default async function ExperiencePage({
           href="/"
           className="mono text-[10px] uppercase tracking-[0.16em] text-faint transition-colors hover:text-accent"
         >
-          &larr; The front page
+          Back to the front page
         </Link>
 
-        <div data-reveal className="kicker mt-8">
-          {e.org}
-        </div>
-        <div data-reveal className="mt-2.5 flex items-center gap-3.5 sm:gap-5">
+        <div className="mt-8 flex items-center gap-3.5 sm:gap-5">
           <OrgMark name={e.org} src={e.logo} size={48} />
           <h1
             className="headline max-w-[900px]"
@@ -59,21 +59,17 @@ export default async function ExperiencePage({
           </h1>
         </div>
         <p
-          data-reveal
           className="mono mt-4 text-[10px] uppercase tracking-[0.14em] text-faint"
         >
-          {e.when}
-          {e.location ? ` · ${e.location}` : ""}
+          {[e.org, e.when, e.location].filter(Boolean).join(", ")}
         </p>
       </header>
 
       <div className="px-4 py-10 sm:px-11">
         {e.media.length > 0 ? (
           <div className="max-w-[1100px] space-y-12 sm:space-y-16">
-            {e.body.slice(0, e.media.length).map((paragraph, idx) => {
+            {body.slice(0, e.media.length).map((paragraph, idx) => {
               const m = e.media[idx];
-              const bgClass = `sticky-bg-${idx % 4}`;
-              const tiltClass = `sticky-tilt-${idx % 4}`;
 
               return (
                 <div
@@ -86,9 +82,7 @@ export default async function ExperiencePage({
 
                   {m && (
                     <div className="flex justify-center lg:justify-end my-4 lg:my-0">
-                      <div
-                        className={`sticky-note-card ${bgClass} ${tiltClass} w-full max-w-[320px]`}
-                      >
+                      <figure className="w-full max-w-[320px]">
                         {(() => {
                           const posClass =
                             m.position === "top"
@@ -121,11 +115,11 @@ export default async function ExperiencePage({
                           );
                         })()}
                         {m.caption && (
-                          <div className="mono mt-2.5 text-center text-[9.5px] uppercase tracking-[0.14em] text-faint">
+                          <figcaption className="mono mt-2.5 text-center text-[9.5px] uppercase tracking-[0.14em] text-faint">
                             {m.caption}
-                          </div>
+                          </figcaption>
                         )}
-                      </div>
+                      </figure>
                     </div>
                   )}
                 </div>
@@ -134,7 +128,7 @@ export default async function ExperiencePage({
 
             {e.body.length > e.media.length && (
               <div className="prose max-w-[760px] text-body text-base sm:text-lg leading-relaxed">
-                {e.body.slice(e.media.length).map((paragraph) => (
+                {body.slice(e.media.length).map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
@@ -142,8 +136,8 @@ export default async function ExperiencePage({
 
             {e.media.length > e.body.length && (
               <div className="mt-12 max-w-[900px]">
-                <div className="kicker">Additional Plates</div>
-                <div data-rule className="rule-bar mt-2" />
+                <h2 className="headline hand text-[19px] text-accent">Additional plates</h2>
+                <div className="rule-bar mt-2" />
                 <div className="mt-5 grid gap-6 sm:grid-cols-2">
                   {e.media.slice(e.body.length).map((m) => (
                     <figure key={m.src}>
@@ -176,7 +170,7 @@ export default async function ExperiencePage({
           </div>
         ) : (
           <div className="prose max-w-[760px]">
-            {e.body.map((paragraph) => (
+            {body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>

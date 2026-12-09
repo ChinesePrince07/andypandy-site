@@ -4,8 +4,7 @@
 
 /* ---------------- Andy's handwriting: headings ------------------- *
  * andyhand.woff2 = all 8 handwriting variants in one font; its `calt` feature
- * rotates variants letter by letter. Used for big titles (.headline), section
- * labels (.kicker), post subheads, and anything marked .hand (name, hero, post titles).
+ * rotates variants letter by letter. Used for section labels, post subheads, and anything marked .hand.
  * Body content keeps the original fonts. */
 @font-face { font-family: "AndyHand"; src: url("/fonts/andyhand/andyhand.woff2") format("woff2"); font-display: swap; }
 .kicker, .prose h1, .prose h2, .prose h3, .hand, .hand * {
@@ -32,22 +31,21 @@
 @font-face { font-family: "AndyHand7"; src: url("/fonts/andyhand/v7.woff2") format("woff2"); font-display: swap; }
 
 /* ------------------------------------------------------------------ *
- * Broadsheet — newsprint palette. Light = cream stock / oxide red.
+ * Broadsheet — newsprint palette. Light = neutral paper / oxide red.
  * Dark = pressroom black / ember. Everything downstream reads these.
  * ------------------------------------------------------------------ */
 
 :root {
-  --paper: #faf7f0;
-  --ink: #1a1713;
+  --paper: #fcfcfb;
+  --ink: #1a1a1a;
   --accent: #a3231a;
-  --muted: #6b6459;
-  --faint: #8a8377;
-  --body: #33302a;
-  --body-soft: #4a463e;
-  --rule: rgba(26, 23, 19, 0.18);
-  --hairline: rgba(26, 23, 19, 0.14);
-  --accent-wash: rgba(163, 35, 26, 0.045);
-  --glow: rgba(163, 35, 26, 0.13);
+  --muted: #646464;
+  --faint: #747474;
+  --body: #303030;
+  --body-soft: #464646;
+  --rule: rgba(26, 26, 26, 0.18);
+  --hairline: rgba(26, 26, 26, 0.14);
+  --accent-wash: rgba(26, 26, 26, 0.045);
   --plate-blend: multiply;
   --plate-opacity: 0.26;
   --portrait-filter: grayscale(1) contrast(1.06) brightness(1.04);
@@ -68,7 +66,6 @@
   --rule: rgba(236, 229, 216, 0.18);
   --hairline: rgba(236, 229, 216, 0.13);
   --accent-wash: rgba(224, 101, 74, 0.07);
-  --glow: rgba(224, 101, 74, 0.2);
   --plate-blend: overlay;
   --plate-opacity: 0.5;
   --portrait-filter: grayscale(1) contrast(1.1) brightness(0.94);
@@ -151,7 +148,7 @@
 @layer components {
   /* ------------------------------ type -------------------------------- */
 
-  /* Section eyebrow: "ABOUT THE AUTHOR", "THE DIRECTORY", … */
+  /* Masthead label. */
   .kicker {
     font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
     font-size: 10px;
@@ -192,20 +189,14 @@
 
   /* --------------------------- section rules -------------------------- */
 
-  /* 2px ink bar under a section head; draws in from the left on scroll. */
+  /* Ink bar under a section heading. */
   .rule-bar {
     height: 2px;
     background: var(--ink);
-    transform-origin: left;
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .animate-cursor-blink {
     animation: blink 1.05s steps(1) infinite;
-  }
-
-  .animate-pulse-dot {
-    animation: pulse-dot 1.6s ease-in-out infinite;
   }
 
   /* ------------------------- prose (posts) ---------------------------- */
@@ -306,7 +297,7 @@
     color: inherit;
   }
   .prose blockquote {
-    border-left: 2px solid var(--accent);
+    border-left: 1px solid var(--rule);
     padding-left: 1.25rem;
     color: var(--muted);
     font-style: italic;
@@ -315,9 +306,6 @@
     scroll-margin-top: 3rem;
   }
   .essay-prose blockquote {
-    border: 1px solid var(--rule);
-    background: var(--accent-wash);
-    padding: 1.25rem;
     color: var(--body);
     font-style: normal;
   }
@@ -396,16 +384,6 @@
   }
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.2;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -418,56 +396,6 @@
     transition-duration: 0.01ms !important;
   }
 }
-
-/* ------------------------------ Sticky Notes (Broadsheet Palette) --------------------------------- */
-
-.sticky-note-card {
-  position: relative;
-  background-color: var(--paper);
-  color: var(--ink);
-  padding: 10px 10px 14px 10px;
-  border: 1px solid var(--rule);
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.08);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.dark .sticky-note-card {
-  background-color: #1a1714;
-  box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.5), 0 4px 8px -2px rgba(0, 0, 0, 0.3);
-}
-
-.sticky-note-card::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-0.5deg);
-  width: 70px;
-  height: 20px;
-  background: var(--hairline);
-  border: 1px solid var(--rule);
-  backdrop-filter: blur(2px);
-  z-index: 10;
-}
-
-.sticky-note-card:hover {
-  transform: rotate(0deg) scale(1.03) translateY(-4px) !important;
-  border-color: var(--accent);
-  box-shadow: 0 16px 30px -4px rgba(0, 0, 0, 0.2), 0 8px 12px -4px rgba(0, 0, 0, 0.12);
-  z-index: 30;
-}
-
-.sticky-bg-0 { background-color: var(--paper); }
-.sticky-bg-1 { background-color: var(--paper); }
-.sticky-bg-2 { background-color: var(--paper); }
-.sticky-bg-3 { background-color: var(--paper); }
-
-.sticky-tilt-0 { transform: rotate(-3.5deg); }
-.sticky-tilt-1 { transform: rotate(3deg); }
-.sticky-tilt-2 { transform: rotate(-2.5deg); }
-.sticky-tilt-3 { transform: rotate(3.5deg); }
-
-
 
 /* ---------------- Composerdle post-it (components/post-it.tsx) ---------------- */
 .postit-note {

@@ -69,9 +69,9 @@ export default async function EssayPage({
     (total, candidate) => Math.max(total, candidate.seriesPart ?? 0),
     Math.max(post.seriesPart ?? 0, seriesEssays.length, 1),
   );
-  const topLabel = post.series
-    ? `ON ${post.series.toUpperCase()} · PART ${post.seriesPart ?? 1} OF ${seriesTotal}`
-    : `ESSAY${post.theme ? ` · ${post.theme.toUpperCase()}` : ""}`;
+  const seriesLabel = post.series
+    ? `${post.series}, part ${post.seriesPart ?? 1} of ${seriesTotal}`
+    : post.theme;
 
   return (
     <article>
@@ -82,7 +82,7 @@ export default async function EssayPage({
             href="/essays"
             className="text-muted transition-colors hover:text-accent"
           >
-            &larr; Essays
+            Back to essays
           </Link>
           {admin && (
             <Link
@@ -94,11 +94,8 @@ export default async function EssayPage({
           )}
         </div>
 
-        <p className="mono mt-8 text-[10px] uppercase tracking-[0.18em] text-accent">
-          {topLabel}
-        </p>
         <h1
-          className="headline mt-3 max-w-[980px]"
+          className="headline mt-8 max-w-[980px]"
           style={{ fontSize: "clamp(44px, 6.4vw, 72px)", lineHeight: 0.98 }}
         >
           {post.title}
@@ -109,11 +106,12 @@ export default async function EssayPage({
           </p>
         )}
         <p className="mono mt-6 text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted">
-          By Andy Zhang · <time dateTime={post.date}>{longDate(post.date)}</time>
-          {" · "}
-          {post.words.toLocaleString()} words · {post.minutes} min · {footnotes.length}{" "}
+          By Andy Zhang, <time dateTime={post.date}>{longDate(post.date)}</time>
+          {", "}
+          {post.words.toLocaleString()} words, {post.minutes} min, {footnotes.length}{" "}
           {footnotes.length === 1 ? "note" : "notes"}
         </p>
+        {seriesLabel && <p className="mt-2 text-sm text-muted">{seriesLabel}</p>}
       </header>
 
       <div className="px-4 py-10 sm:px-11 sm:py-12">
@@ -194,7 +192,7 @@ export default async function EssayPage({
                 {previous ? (
                   <Link
                     href={`/essays/${previous.slug}`}
-                    className="border border-rule p-4 transition-colors hover:border-accent"
+                    className="py-2 transition-colors hover:text-accent"
                   >
                     <span className="mono text-[9px] uppercase tracking-[0.16em] text-muted">
                       &larr; Previous
@@ -209,7 +207,7 @@ export default async function EssayPage({
                 {next && (
                   <Link
                     href={`/essays/${next.slug}`}
-                    className="border border-rule p-4 text-right transition-colors hover:border-accent"
+                    className="py-2 text-right transition-colors hover:text-accent"
                   >
                     <span className="mono text-[9px] uppercase tracking-[0.16em] text-muted">
                       Next &rarr;

@@ -28,7 +28,7 @@ export default async function Rail() {
         <span className="tabular-nums text-faint">{live.length}</span>
       </div>
 
-      {live.map((project, i) => (
+      {live.map((project) => (
         <a
           key={project.slug}
           data-rail={project.slug}
@@ -37,9 +37,6 @@ export default async function Rail() {
           rel="noopener noreferrer"
           className="mx-5 flex items-baseline gap-[11px] border-b border-hairline py-2.5 transition-colors hover:text-accent"
         >
-          <span className="mono w-[15px] shrink-0 text-[9.5px] tabular-nums text-accent">
-            {String(i + 1).padStart(2, "0")}
-          </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[15.5px] leading-tight">
               {project.name}
@@ -49,7 +46,6 @@ export default async function Rail() {
               {new URL(project.demo!).hostname}
             </span>
           </span>
-          <span className="text-[11px] text-accent">&#8599;</span>
         </a>
       ))}
 
@@ -58,19 +54,15 @@ export default async function Rail() {
         <span className="tabular-nums text-faint">{workshop.length}</span>
       </div>
 
-      {workshop.map((project, i) => (
+      {workshop.map((project) => (
         <Link
           key={project.slug}
           href={`/projects/${project.slug}`}
           className="mx-5 flex items-baseline gap-[11px] border-b border-hairline py-1.5 transition-colors hover:text-accent"
         >
-          <span className="mono w-[15px] shrink-0 text-[9.5px] tabular-nums text-faint">
-            {String(i + 1).padStart(2, "0")}
-          </span>
           <span className="min-w-0 flex-1 truncate text-[14px] leading-tight">
             {project.name}
           </span>
-          <span className="text-[10px] text-faint">&rarr;</span>
         </Link>
       ))}
     </aside>

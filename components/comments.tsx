@@ -270,7 +270,7 @@ export default function Comments({
   return (
     <section className="mt-12">
       <div className="h-px bg-rule mb-8" />
-      <h2 className="kicker mb-6 border-b-2 border-ink pb-2">
+      <h2 className="headline hand mb-6 border-b-2 border-ink pb-2 text-[19px] text-accent">
         Comments{comments.length > 0 && ` (${comments.length})`}
       </h2>
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
-import { StaggerReveal } from "@/components/stagger-reveal";
 
 export const revalidate = 3600;
 
@@ -27,13 +26,9 @@ export default async function BlogPage() {
       <section className="border-b border-rule px-4 py-5 sm:px-11 sm:py-6">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div className="min-w-0">
-            <div data-reveal className="kicker">
-              The blog
-            </div>
             <h1
-              data-reveal
               data-parallax="0.04"
-              className="headline mt-1.5"
+              className="headline"
               style={{ fontSize: "clamp(34px, 4.4vw, 56px)" }}
             >
               Blog
@@ -41,13 +36,12 @@ export default async function BlogPage() {
           </div>
           <Link
             href="/feed.xml"
-            data-reveal
             className="mono shrink-0 border-b border-accent pb-px text-[10px] uppercase tracking-[0.16em] text-accent"
           >
-            RSS &#8599;
+            RSS
           </Link>
         </div>
-        <p data-reveal className="label mt-2 text-[10.5px]">
+        <p className="label mt-2 text-[10.5px]">
           {posts.length} {posts.length === 1 ? "post" : "posts"}
         </p>
       </section>
@@ -57,12 +51,12 @@ export default async function BlogPage() {
           No dispatches filed yet. Check back soon.
         </p>
       ) : (
-        posts.map((post, i) => (
-          <StaggerReveal key={post.slug} index={i}>
-            <Link
-              href={`/blog/${post.slug}`}
-              className="grid gap-2 border-b border-hairline px-4 py-7 transition-colors hover:bg-wash sm:grid-cols-[158px_1fr] sm:gap-6 sm:px-11 sm:py-9"
-            >
+        posts.map((post) => (
+          <Link
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            className="grid gap-2 border-b border-hairline px-4 py-7 transition-colors hover:bg-wash sm:grid-cols-[158px_1fr] sm:gap-6 sm:px-11 sm:py-9"
+          >
             <div className="mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-faint">
               {longDate(post.date)}
               {post.pinned && (
@@ -92,8 +86,7 @@ export default async function BlogPage() {
                 Read the dispatch
               </span>
             </div>
-            </Link>
-          </StaggerReveal>
+          </Link>
         ))
       )}
     </div>
