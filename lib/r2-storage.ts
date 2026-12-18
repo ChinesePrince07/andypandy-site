@@ -32,6 +32,12 @@ const s3 = new S3Client({
   responseChecksumValidation: "WHEN_REQUIRED",
 });
 
+// R2 settings exist only in the Production environment. Without an endpoint the
+// SDK falls back to AWS (afilmory-photos.s3.auto.amazonaws.com), which does not
+// exist, so preview builds crashed while prerendering. Reads treat an
+// unconfigured store as empty; writes still throw.
+const CONFIGURED = envTrim("R2_ENDPOINT") !== "";
+
 const BUCKET = envTrim("R2_BUCKET_NAME") || "afilmory-photos";
 
 // Public base for uploads. If unset, callers should route through /api/uploads
@@ -41,6 +47,7 @@ const PUBLIC_BASE = envTrim("R2_PUBLIC_BASE_URL").replace(/\/$/, "");
 export { s3 as r2Client, BUCKET as R2_BUCKET };
 
 export async function r2Get(key: string): Promise<Buffer | null> {
+  if (!CONFIGURED) return null;
   try {
     const res = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: key }));
     if (!res.Body) return null;
@@ -62,6 +69,7 @@ export async function r2GetStream(key: string): Promise<{
   contentType: string | undefined;
   contentLength: number | undefined;
 } | null> {
+  if (!CONFIGURED) return null;
   try {
     const res = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: key }));
     if (!res.Body) return null;
@@ -96,6 +104,7 @@ export async function r2Delete(key: string): Promise<void> {
 }
 
 export async function r2Exists(key: string): Promise<boolean> {
+  if (!CONFIGURED) return false;
   try {
     await s3.send(new HeadObjectCommand({ Bucket: BUCKET, Key: key }));
     return true;
@@ -106,6 +115,7 @@ export async function r2Exists(key: string): Promise<boolean> {
 }
 
 export async function r2List(prefix: string): Promise<_Object[]> {
+  if (!CONFIGURED) return [];
   const out: _Object[] = [];
   let token: string | undefined;
   do {

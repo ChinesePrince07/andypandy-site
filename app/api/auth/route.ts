@@ -19,15 +19,15 @@ export async function GET(req: NextRequest) {
     `<!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Authorize</title>
+<link rel="stylesheet" href="/fonts/authorize.css">
 <style>
-  body { font-family: -apple-system, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f5f5f5; }
+  body { background: #f5f5f5; }
   .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 400px; width: 90%; }
   h1 { font-size: 1.2rem; margin: 0 0 0.5rem; }
   p { color: #666; font-size: 0.9rem; margin: 0 0 1.5rem; }
   input[type=password] { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; box-sizing: border-box; }
   button { width: 100%; padding: 0.75rem; background: #000; color: #fff; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
   button:hover { background: #333; }
-  .error { color: #e00; font-size: 0.85rem; margin-bottom: 1rem; display: none; }
 </style></head>
 <body><div class="card">
   <h1>Authorize ${client_id || "app"}</h1>
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       `<!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Error</title>
-<style>body{font-family:-apple-system,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;}p{color:#e00;}</style>
+<link rel="stylesheet" href="/fonts/authorize.css">
 </head><body><p>Wrong secret. <a href="javascript:history.back()">Try again</a></p></body></html>`,
       { status: 403, headers: { "Content-Type": "text/html" } }
     );

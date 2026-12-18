@@ -1,0 +1,19 @@
+/* Authorization pages return standalone HTML outside the Next.js layout. */
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("./lmroman10-regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+body {
+  font-family: "Latin Modern Roman", Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+input, button {
+  font-family: inherit;
+}

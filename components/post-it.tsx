@@ -34,7 +34,6 @@ export default function PostIt({ className = "", mini = false }: { className?: s
         className="postit-note block"
         aria-label="Play Composerdle, a daily classical-composer guessing game"
       >
-        <span className="postit-tape" aria-hidden="true" />
         {mini ? (
           <>
             <span className="hand block text-[13px] leading-[1.1]">guess today&apos;s composer</span>

@@ -69,17 +69,6 @@ export default function Header() {
       <div className="flex h-12 items-center justify-between border-b border-rule px-4 sm:h-[52px] sm:px-11">
         <Link href="/" className="relative inline-block">
           <span
-            data-ghost
-            aria-hidden="true"
-            className="headline hand pointer-events-none absolute left-0 top-0 whitespace-nowrap text-accent opacity-50"
-            style={{
-              fontSize: "clamp(23px, 4vw, 29px)",
-              letterSpacing: "-0.005em",
-            }}
-          >
-            ANDY ZHANG
-          </span>
-          <span
             className="headline hand relative whitespace-nowrap"
             style={{
               fontSize: "clamp(23px, 4vw, 29px)",
