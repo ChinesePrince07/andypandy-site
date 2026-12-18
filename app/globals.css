@@ -8,7 +8,7 @@
  * Body content keeps the original fonts. */
 @font-face { font-family: "AndyHand"; src: url("/fonts/andyhand/andyhand.woff2") format("woff2"); font-display: swap; }
 .kicker, .prose h1, .prose h2, .prose h3, .hand, .hand * {
-  font-family: "AndyHand", var(--font-instrument-serif), Georgia, serif !important;
+  font-family: "AndyHand", var(--font-lm-roman), Georgia, serif !important;
   font-size-adjust: ex-height 0.5;
   letter-spacing: 0.01em !important;
   font-style: normal;
@@ -36,16 +36,16 @@
  * ------------------------------------------------------------------ */
 
 :root {
-  --paper: #fcfcfb;
-  --ink: #1a1a1a;
-  --accent: #a3231a;
-  --muted: #646464;
-  --faint: #747474;
-  --body: #303030;
-  --body-soft: #464646;
-  --rule: rgba(26, 26, 26, 0.18);
-  --hairline: rgba(26, 26, 26, 0.14);
-  --accent-wash: rgba(26, 26, 26, 0.045);
+  --paper: #ffffff;
+  --ink: #000000;
+  --accent: #000000;
+  --muted: #555555;
+  --faint: #6b6b6b;
+  --body: #000000;
+  --body-soft: #333333;
+  --rule: rgba(0, 0, 0, 0.28);
+  --hairline: rgba(0, 0, 0, 0.18);
+  --accent-wash: rgba(0, 0, 0, 0.045);
   --plate-blend: multiply;
   --plate-opacity: 0.26;
   --portrait-filter: grayscale(1) contrast(1.06) brightness(1.04);
@@ -56,16 +56,16 @@
 }
 
 .dark {
-  --paper: #14120f;
-  --ink: #ece5d8;
-  --accent: #e0654a;
-  --muted: #9a9184;
-  --faint: #746c60;
-  --body: #cfc7b8;
-  --body-soft: #b8b0a2;
-  --rule: rgba(236, 229, 216, 0.18);
-  --hairline: rgba(236, 229, 216, 0.13);
-  --accent-wash: rgba(224, 101, 74, 0.07);
+  --paper: #000000;
+  --ink: #ffffff;
+  --accent: #ffffff;
+  --muted: #a8a8a8;
+  --faint: #8a8a8a;
+  --body: #ffffff;
+  --body-soft: #d0d0d0;
+  --rule: rgba(255, 255, 255, 0.3);
+  --hairline: rgba(255, 255, 255, 0.2);
+  --accent-wash: rgba(255, 255, 255, 0.07);
   --plate-blend: overlay;
   --plate-opacity: 0.5;
   --portrait-filter: grayscale(1) contrast(1.1) brightness(0.94);
@@ -87,10 +87,10 @@
   --color-hairline: var(--hairline);
   --color-wash: var(--accent-wash);
 
-  --font-sans: var(--font-newsreader), Georgia, serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-display: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-lm-roman), Georgia, serif;
+  --font-serif: var(--font-lm-roman), Georgia, serif;
+  --font-display: var(--font-lm-roman), Georgia, serif;
+  --font-mono: var(--font-lm-mono), ui-monospace, monospace;
 }
 
 /* Element defaults belong in @layer base. Unlayered rules outrank every
@@ -102,14 +102,14 @@
   }
 
   body {
-    font-family: var(--font-newsreader), Georgia, serif;
+    font-family: var(--font-lm-roman), Georgia, serif;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-instrument-serif), Georgia, serif;
+    font-family: var(--font-lm-roman), Georgia, serif;
     font-weight: 400;
   }
 
@@ -150,7 +150,7 @@
 
   /* Masthead label. */
   .kicker {
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-lm-mono), ui-monospace, monospace;
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -159,7 +159,7 @@
 
   /* Neutral mono label — column heads, dateline, meta */
   .label {
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-lm-mono), ui-monospace, monospace;
     font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -167,11 +167,11 @@
   }
 
   .mono {
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-lm-mono), ui-monospace, monospace;
   }
 
   .headline {
-    font-family: var(--font-instrument-serif), Georgia, serif;
+    font-family: var(--font-lm-roman), Georgia, serif;
     font-weight: 400;
     letter-spacing: -0.025em;
     line-height: 0.95;
@@ -180,7 +180,7 @@
   /* Drop cap on the first paragraph of the About column */
   .dropcap::first-letter {
     float: left;
-    font-family: var(--font-instrument-serif), Georgia, serif;
+    font-family: var(--font-lm-roman), Georgia, serif;
     font-size: 3.4em;
     line-height: 0.78;
     padding: 0.07em 0.16em 0 0;
@@ -230,7 +230,7 @@
   .prose h1,
   .prose h2,
   .prose h3 {
-    font-family: var(--font-instrument-serif), Georgia, serif;
+    font-family: var(--font-lm-roman), Georgia, serif;
     font-weight: 400;
     color: var(--ink);
     letter-spacing: -0.02em;
@@ -276,7 +276,7 @@
     border-bottom: 1px solid var(--accent);
   }
   .prose code {
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-lm-mono), ui-monospace, monospace;
     font-size: 0.85em;
     background: var(--accent-wash);
     border: 1px solid var(--hairline);
@@ -311,7 +311,7 @@
   }
   .essay-prose .footnote-reference a {
     border-bottom: 0;
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-lm-mono), ui-monospace, monospace;
     color: var(--accent);
   }
   .essay-note p {
@@ -362,7 +362,7 @@
     text-align: left;
   }
   .prose th {
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-lm-mono), ui-monospace, monospace;
     font-size: 0.7rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;

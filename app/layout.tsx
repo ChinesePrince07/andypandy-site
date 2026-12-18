@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Rail from "@/components/rail";
 import BroadsheetFx from "@/components/broadsheet-fx";
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+// Latin Modern, the LaTeX default face, self-hosted from app/fonts (GUST Font License).
+const lmRoman = localFont({
+  src: [
+    { path: "./fonts/lmroman10-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/lmroman10-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/lmroman10-bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-lm-roman",
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-jetbrains-mono",
+const lmMono = localFont({
+  src: "./fonts/lmmono10-regular.woff2",
+  variable: "--font-lm-mono",
   display: "swap",
 });
 
@@ -45,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${lmRoman.variable} ${lmMono.variable}`}
       suppressHydrationWarning
     >
       <head>
