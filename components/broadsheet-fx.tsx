@@ -21,18 +21,18 @@ export default function BroadsheetFx() {
 
   // Pages marked [data-fit-screen] (the front page) must show the footer without
   // scrolling on a laptop or desktop. If the content is taller than the window,
-  // zoom the whole page out just enough, like the browser's own zoom-out.
+  // zoom the middle row (rail + page) out just enough. The header and footer
+  // stay at full size so the top bar never changes scale.
   useEffect(() => {
-    const root = document.documentElement;
-    const wrap = document.body.firstElementChild as HTMLElement | null;
+    const middle = document.querySelector("main")?.parentElement ?? null;
+    const wrap = middle?.parentElement ?? null;
     const fit = () => {
-      root.style.zoom = "";
-      if (wrap) wrap.style.minHeight = "";
+      if (!wrap || !middle) return;
+      middle.style.zoom = "";
       if (!document.querySelector("[data-fit-screen]") || window.innerWidth < 1024) return;
-      const z = Math.max(0.6, Math.min(1, window.innerHeight / root.scrollHeight));
-      if (z === 1) return;
-      root.style.zoom = String(z);
-      if (wrap) wrap.style.minHeight = `${window.innerHeight / z}px`;
+      const bars = wrap.offsetHeight - middle.offsetHeight; // header + footer
+      const z = Math.max(0.55, Math.min(1, (window.innerHeight - bars) / middle.offsetHeight));
+      if (z < 1) middle.style.zoom = String(z);
     };
     fit();
     document.fonts?.ready.then(fit);
@@ -44,8 +44,7 @@ export default function BroadsheetFx() {
       window.clearTimeout(late);
       window.removeEventListener("load", fit);
       window.removeEventListener("resize", fit);
-      root.style.zoom = "";
-      if (wrap) wrap.style.minHeight = "";
+      if (middle) middle.style.zoom = "";
     };
   }, [pathname]);
   // The editor overlay flips body[data-editing]; re-run the effect on it.
