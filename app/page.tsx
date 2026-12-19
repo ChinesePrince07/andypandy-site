@@ -158,14 +158,14 @@ export default async function FrontPage() {
           ))}
         </div>
 
-        <h2 className="headline hand mt-9 text-[21px] leading-tight text-accent">
+        <h2 className="headline hand mt-6 text-[21px] leading-tight text-accent">
           Selected honours
         </h2>
         <div className="rule-bar mt-2" />
         {HONOURS.map((h) => (
           <div
             key={h.what}
-            className="flex items-baseline justify-between gap-3 border-b border-hairline py-2"
+            className="flex items-baseline justify-between gap-3 border-b border-hairline py-1.5"
           >
             <span className="text-[14px] leading-snug text-body">
               {h.what}
@@ -186,7 +186,7 @@ export default async function FrontPage() {
         {spec.map((row) => (
           <div
             key={row.k}
-            className="mono flex items-baseline justify-between gap-3 border-b border-hairline py-2 text-[12px]"
+            className="mono flex items-baseline justify-between gap-3 border-b border-hairline py-1.5 text-[12px]"
           >
             <span className="shrink-0 uppercase tracking-[0.14em] text-faint">
               {row.k}
@@ -213,7 +213,7 @@ export default async function FrontPage() {
           <Link
             key={entry.school}
             href={`/education/${educationSlug(entry.school)}`}
-            className="flex items-center gap-3 border-b border-hairline py-3.5 transition-colors hover:text-accent"
+            className="flex items-center gap-3 border-b border-hairline py-2.5 transition-colors hover:text-accent"
           >
             <OrgMark
               name={entry.school}
@@ -247,7 +247,7 @@ export default async function FrontPage() {
         {SUMMER_COURSES.map((c) => (
           <div
             key={c.school}
-            className="flex items-baseline justify-between gap-2 border-b border-hairline py-2"
+            className="flex items-baseline justify-between gap-2 border-b border-hairline py-1.5"
           >
             <span className="flex min-w-0 items-center gap-2">
               <OrgMark name={c.school} src={c.logo} size={18} />
@@ -285,7 +285,7 @@ export default async function FrontPage() {
             rel={
               link.href.startsWith("http") ? "noopener noreferrer" : undefined
             }
-            className="mono flex items-baseline justify-between gap-3.5 border-b border-hairline py-2 text-[12px] transition-colors hover:text-accent"
+            className="mono flex items-baseline justify-between gap-3.5 border-b border-hairline py-1.5 text-[12px] transition-colors hover:text-accent"
           >
             <span className="uppercase tracking-[0.12em]">{link.label}</span>
             <span className="truncate text-faint">{link.handle}</span>
@@ -319,7 +319,7 @@ export default async function FrontPage() {
   return (
     // The front page is meant to be read without scrolling on a laptop:
     // one masthead band, then everything else side by side.
-    <div className="lg:flex lg:h-full lg:flex-col">
+    <div data-fit-screen className="lg:flex lg:h-full lg:flex-col">
       {/* ------------------------------ masthead ---------------------------- */}
       {(!isHidden("hero", frontPage) || admin) && (
         <section
@@ -396,7 +396,7 @@ export default async function FrontPage() {
       {/* --------------------------- the three columns ---------------------- */}
       <div className="grid lg:min-h-0 lg:flex-1 lg:grid-cols-[1.25fr_1.1fr_1fr]">
         {/* About + specification */}
-        <section className="border-b border-rule px-4 py-4 sm:px-10 sm:py-8 lg:border-b-0 lg:border-r">
+        <section className="border-b border-rule px-4 py-4 sm:px-10 sm:py-4 lg:border-b-0 lg:border-r">
           {/* Spacing lives between siblings, not baked into a block's own
               first child — otherwise reordering or hiding a block drags its
               margin along with it. */}
@@ -404,7 +404,7 @@ export default async function FrontPage() {
             i === 0 ? (
               mainBlocks[id]
             ) : (
-              <div key={id} className="mt-10">
+              <div key={id} className="mt-5">
                 {mainBlocks[id]}
               </div>
             ),
@@ -415,7 +415,7 @@ export default async function FrontPage() {
         <section
           data-block="notebook"
           data-block-hidden={hiddenAttr("notebook")}
-          className="border-b border-rule px-4 py-4 sm:px-10 sm:py-8 lg:border-b-0 lg:border-r"
+          className="border-b border-rule px-4 py-4 sm:px-10 sm:py-4 lg:border-b-0 lg:border-r"
         >
           {(!isHidden("notebook", frontPage) || admin) && (
             <>
@@ -431,7 +431,7 @@ export default async function FrontPage() {
                   <Link
                     key={e.slug}
                     href={`/experience/${e.slug}`}
-                    className="relative block border-b border-hairline py-3.5 transition-colors hover:text-accent"
+                    className="relative block border-b border-hairline py-2.5 transition-colors hover:text-accent"
                   >
                     <span className="absolute -left-4 top-[13px] h-[7px] w-[7px] rounded-full border border-paper bg-accent" />
                     <span className="mono flex items-baseline justify-between gap-3 text-[11px] uppercase tracking-[0.12em] text-faint">
@@ -455,12 +455,12 @@ export default async function FrontPage() {
         </section>
 
         {/* Schooling, correspondence, pictures */}
-        <section className="px-4 py-4 sm:px-10 sm:py-8">
+        <section className="px-4 py-4 sm:px-10 sm:py-4">
           {sidebarOrder.map((id, i) =>
             i === 0 ? (
               sidebarBlocks[id]
             ) : (
-              <div key={id} className="mt-10">
+              <div key={id} className="mt-5">
                 {sidebarBlocks[id]}
               </div>
             ),

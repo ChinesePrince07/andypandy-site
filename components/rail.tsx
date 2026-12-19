@@ -25,7 +25,7 @@ export default async function Rail() {
       data-rail-hidden={config.hidden.join(",")}
       className="hidden w-[260px] shrink-0 border-r border-rule py-8 lg:block"
     >
-      <h2 className="mx-7 mb-2 border-b-2 border-ink pb-2.5 text-[21px] leading-none">
+      <h2 className="mx-7 mb-2 border-b-2 border-ink pb-2.5 text-[21px] leading-none text-accent">
         Play
       </h2>
 

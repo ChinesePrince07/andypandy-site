@@ -10,34 +10,34 @@
 :root {
   --paper: #ffffff;
   --ink: #000000;
-  --accent: #000000;
+  --accent: #a3231a;
   --muted: #555555;
   --faint: #6b6b6b;
   --body: #000000;
   --body-soft: #333333;
   --rule: rgba(0, 0, 0, 0.28);
   --hairline: rgba(0, 0, 0, 0.18);
-  --accent-wash: rgba(0, 0, 0, 0.045);
+  --accent-wash: rgba(163, 35, 26, 0.06);
   --plate-blend: multiply;
   --plate-opacity: 0.26;
   --portrait-filter: grayscale(1) contrast(1.06) brightness(1.04);
   --seal-filter: none;
   --seal-blend: multiply;
-  --logo-filter: grayscale(1) contrast(1.45) brightness(0.92);
+  --logo-filter: none;
   --logo-blend: multiply;
 }
 
 .dark {
   --paper: #000000;
   --ink: #ffffff;
-  --accent: #ffffff;
+  --accent: #e0654a;
   --muted: #a8a8a8;
   --faint: #8a8a8a;
   --body: #ffffff;
   --body-soft: #d0d0d0;
   --rule: rgba(255, 255, 255, 0.3);
   --hairline: rgba(255, 255, 255, 0.2);
-  --accent-wash: rgba(255, 255, 255, 0.07);
+  --accent-wash: rgba(224, 101, 74, 0.07);
   --plate-blend: overlay;
   --plate-opacity: 0.5;
   --portrait-filter: grayscale(1) contrast(1.1) brightness(0.94);

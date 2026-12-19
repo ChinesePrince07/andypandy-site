@@ -18,6 +18,36 @@ import { useEffect, useState } from "react";
  */
 export default function BroadsheetFx() {
   const pathname = usePathname();
+
+  // Pages marked [data-fit-screen] (the front page) must show the footer without
+  // scrolling on a laptop or desktop. If the content is taller than the window,
+  // zoom the whole page out just enough, like the browser's own zoom-out.
+  useEffect(() => {
+    const root = document.documentElement;
+    const wrap = document.body.firstElementChild as HTMLElement | null;
+    const fit = () => {
+      root.style.zoom = "";
+      if (wrap) wrap.style.minHeight = "";
+      if (!document.querySelector("[data-fit-screen]") || window.innerWidth < 1024) return;
+      const z = Math.max(0.6, Math.min(1, window.innerHeight / root.scrollHeight));
+      if (z === 1) return;
+      root.style.zoom = String(z);
+      if (wrap) wrap.style.minHeight = `${window.innerHeight / z}px`;
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    // Images and the live clock can still change the height after the first pass.
+    const late = window.setTimeout(fit, 800);
+    window.addEventListener("load", fit);
+    window.addEventListener("resize", fit);
+    return () => {
+      window.clearTimeout(late);
+      window.removeEventListener("load", fit);
+      window.removeEventListener("resize", fit);
+      root.style.zoom = "";
+      if (wrap) wrap.style.minHeight = "";
+    };
+  }, [pathname]);
   // The editor overlay flips body[data-editing]; re-run the effect on it.
   const [editing, setEditing] = useState(0);
 
