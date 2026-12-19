@@ -146,11 +146,11 @@ export default async function FrontPage() {
   const mainBlocks: Record<string, React.ReactNode> = {
     about: (
       <div key="about" data-block="about" data-block-hidden={hiddenAttr("about")}>
-        <h2 className="headline hand text-[19px] leading-tight text-accent">
+        <h2 className="headline hand text-[21px] leading-tight text-accent">
           <Copy k="about.kicker" config={frontPage} />
         </h2>
-        <div className="rule-bar mt-1.5" />
-        <div className="mt-3 flex flex-col gap-2.5 text-[14px] leading-[1.55] text-body">
+        <div className="rule-bar mt-2" />
+        <div className="mt-3 flex flex-col gap-3.5 text-[16px] leading-[1.55] text-body">
           {about.bio.map((paragraph, i) => (
             <p key={i} className={i === 0 ? "dropcap overflow-hidden" : ""}>
               {paragraph}
@@ -158,19 +158,19 @@ export default async function FrontPage() {
           ))}
         </div>
 
-        <h2 className="headline hand mt-3 text-[19px] leading-tight text-accent">
+        <h2 className="headline hand mt-9 text-[21px] leading-tight text-accent">
           Selected honours
         </h2>
-        <div className="rule-bar mt-1.5" />
+        <div className="rule-bar mt-2" />
         {HONOURS.map((h) => (
           <div
             key={h.what}
-            className="flex items-baseline justify-between gap-3 border-b border-hairline py-[3px]"
+            className="flex items-baseline justify-between gap-3 border-b border-hairline py-2"
           >
-            <span className="text-[12.5px] leading-snug text-body">
+            <span className="text-[14px] leading-snug text-body">
               {h.what}
             </span>
-            <span className="mono shrink-0 text-[9px] tabular-nums tracking-[0.12em] text-faint">
+            <span className="mono shrink-0 text-[11px] tabular-nums tracking-[0.12em] text-faint">
               {h.year}
             </span>
           </div>
@@ -179,14 +179,14 @@ export default async function FrontPage() {
     ),
     spec: (
       <div key="spec" data-block="spec" data-block-hidden={hiddenAttr("spec")}>
-        <h2 className="headline hand text-[19px] leading-tight text-accent">
+        <h2 className="headline hand text-[21px] leading-tight text-accent">
           <Copy k="spec.kicker" config={frontPage} />
         </h2>
-        <div className="rule-bar mt-1.5" />
+        <div className="rule-bar mt-2" />
         {spec.map((row) => (
           <div
             key={row.k}
-            className="mono flex items-baseline justify-between gap-3 border-b border-hairline py-1 text-[10px]"
+            className="mono flex items-baseline justify-between gap-3 border-b border-hairline py-2 text-[12px]"
           >
             <span className="shrink-0 uppercase tracking-[0.14em] text-faint">
               {row.k}
@@ -205,15 +205,15 @@ export default async function FrontPage() {
         data-block="schooling"
         data-block-hidden={hiddenAttr("schooling")}
       >
-        <h2 className="headline hand text-[19px] leading-tight text-accent">
+        <h2 className="headline hand text-[21px] leading-tight text-accent">
           <Copy k="schooling.kicker" config={frontPage} />
         </h2>
-        <div className="rule-bar mt-1.5" />
+        <div className="rule-bar mt-2" />
         {about.education.map((entry) => (
           <Link
             key={entry.school}
             href={`/education/${educationSlug(entry.school)}`}
-            className="flex items-center gap-3 border-b border-hairline py-2 transition-colors hover:text-accent"
+            className="flex items-center gap-3 border-b border-hairline py-3.5 transition-colors hover:text-accent"
           >
             <OrgMark
               name={entry.school}
@@ -226,7 +226,7 @@ export default async function FrontPage() {
                   {entry.school}
                 </span>
                 {GPA[entry.school] && (
-                  <span className="mono shrink-0 text-[9px] tracking-[0.1em] text-accent">
+                  <span className="mono shrink-0 text-[11px] tracking-[0.1em] text-accent">
                     {GPA[entry.school]}
                   </span>
                 )}
@@ -243,16 +243,16 @@ export default async function FrontPage() {
           </Link>
         ))}
 
-        <h3 className="mt-2 text-[13px] text-muted">Summer courses</h3>
+        <h3 className="mt-2 text-[14.5px] text-muted">Summer courses</h3>
         {SUMMER_COURSES.map((c) => (
           <div
             key={c.school}
-            className="flex items-baseline justify-between gap-2 border-b border-hairline py-1"
+            className="flex items-baseline justify-between gap-2 border-b border-hairline py-2"
           >
             <span className="flex min-w-0 items-center gap-2">
               <OrgMark name={c.school} src={c.logo} size={18} />
               <span className="min-w-0">
-              <span className="block truncate text-[12px] leading-tight text-body">
+              <span className="block truncate text-[13.5px] leading-tight text-body">
                 {c.school}
               </span>
               <span className="mono block truncate text-[8px] uppercase tracking-[0.12em] text-faint">
@@ -273,10 +273,10 @@ export default async function FrontPage() {
         data-block="correspondence"
         data-block-hidden={hiddenAttr("correspondence")}
       >
-        <h2 className="headline hand text-[19px] leading-tight text-accent">
+        <h2 className="headline hand text-[21px] leading-tight text-accent">
           <Copy k="correspondence.kicker" config={frontPage} />
         </h2>
-        <div className="rule-bar mt-1.5" />
+        <div className="rule-bar mt-2" />
         {LINKS.map((link) => (
           <a
             key={link.label}
@@ -285,7 +285,7 @@ export default async function FrontPage() {
             rel={
               link.href.startsWith("http") ? "noopener noreferrer" : undefined
             }
-            className="mono flex items-baseline justify-between gap-2.5 border-b border-hairline py-1 text-[10px] transition-colors hover:text-accent"
+            className="mono flex items-baseline justify-between gap-3.5 border-b border-hairline py-2 text-[12px] transition-colors hover:text-accent"
           >
             <span className="uppercase tracking-[0.12em]">{link.label}</span>
             <span className="truncate text-faint">{link.handle}</span>
@@ -305,10 +305,10 @@ export default async function FrontPage() {
           rel="noopener noreferrer"
           className="block border-t border-rule pt-2 transition-colors hover:text-accent"
         >
-          <h2 className="headline hand text-[19px] leading-tight text-accent">
+          <h2 className="headline hand text-[21px] leading-tight text-accent">
             <Copy k="pictures.kicker" config={frontPage} />
           </h2>
-          <span className="mt-1 block text-[15px]">
+          <span className="mt-1 block text-[16.5px]">
             <Copy k="pictures.title" config={frontPage} />
           </span>
         </a>
@@ -356,7 +356,7 @@ export default async function FrontPage() {
               <div
                 className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
               >
-                <span className="mono flex items-center gap-2.5 text-[10px]">
+                <span className="mono flex items-center gap-3.5 text-[12px]">
                   <span className="shrink-0 text-muted">
                     <Copy k="hero.badge" config={frontPage} />
                   </span>
@@ -396,7 +396,7 @@ export default async function FrontPage() {
       {/* --------------------------- the three columns ---------------------- */}
       <div className="grid lg:min-h-0 lg:flex-1 lg:grid-cols-[1.25fr_1.1fr_1fr]">
         {/* About + specification */}
-        <section className="border-b border-rule px-4 py-4 sm:px-7 sm:py-3.5 lg:border-b-0 lg:border-r">
+        <section className="border-b border-rule px-4 py-4 sm:px-10 sm:py-8 lg:border-b-0 lg:border-r">
           {/* Spacing lives between siblings, not baked into a block's own
               first child — otherwise reordering or hiding a block drags its
               margin along with it. */}
@@ -404,7 +404,7 @@ export default async function FrontPage() {
             i === 0 ? (
               mainBlocks[id]
             ) : (
-              <div key={id} className="mt-4">
+              <div key={id} className="mt-10">
                 {mainBlocks[id]}
               </div>
             ),
@@ -415,14 +415,14 @@ export default async function FrontPage() {
         <section
           data-block="notebook"
           data-block-hidden={hiddenAttr("notebook")}
-          className="border-b border-rule px-4 py-4 sm:px-7 sm:py-3.5 lg:min-h-0 lg:overflow-hidden lg:border-b-0 lg:border-r"
+          className="border-b border-rule px-4 py-4 sm:px-10 sm:py-8 lg:border-b-0 lg:border-r"
         >
           {(!isHidden("notebook", frontPage) || admin) && (
             <>
-              <h2 className="headline hand text-[19px] leading-tight text-accent">
+              <h2 className="headline hand text-[21px] leading-tight text-accent">
                 <Copy k="notebook.kicker" config={frontPage} />
               </h2>
-              <div className="rule-bar mt-1.5" />
+              <div className="rule-bar mt-2" />
 
               <div className="relative mt-1 pl-4">
                 {/* the spine */}
@@ -431,20 +431,20 @@ export default async function FrontPage() {
                   <Link
                     key={e.slug}
                     href={`/experience/${e.slug}`}
-                    className="relative block border-b border-hairline py-2 transition-colors hover:text-accent"
+                    className="relative block border-b border-hairline py-3.5 transition-colors hover:text-accent"
                   >
                     <span className="absolute -left-4 top-[13px] h-[7px] w-[7px] rounded-full border border-paper bg-accent" />
-                    <span className="mono flex items-baseline justify-between gap-3 text-[9px] uppercase tracking-[0.12em] text-faint">
+                    <span className="mono flex items-baseline justify-between gap-3 text-[11px] uppercase tracking-[0.12em] text-faint">
                       <span className="flex min-w-0 items-center gap-1.5">
                         <OrgMark name={e.org} src={e.logo} size={14} />
                         <span className="truncate">{e.org}</span>
                       </span>
                       <span className="shrink-0 tabular-nums">{e.when}</span>
                     </span>
-                    <span className="headline mt-0.5 flex items-baseline gap-2 text-[19px] leading-[1.1]">
+                    <span className="headline mt-0.5 flex items-baseline gap-2 text-[21px] leading-[1.1]">
                       {e.role}
                     </span>
-                    <span className="mt-1 block line-clamp-2 text-[12.5px] leading-snug text-body-soft">
+                    <span className="mt-1 block line-clamp-2 text-[14px] leading-snug text-body-soft">
                       {e.note}
                     </span>
                   </Link>
@@ -455,12 +455,12 @@ export default async function FrontPage() {
         </section>
 
         {/* Schooling, correspondence, pictures */}
-        <section className="px-4 py-4 sm:px-7 sm:py-3.5">
+        <section className="px-4 py-4 sm:px-10 sm:py-8">
           {sidebarOrder.map((id, i) =>
             i === 0 ? (
               sidebarBlocks[id]
             ) : (
-              <div key={id} className="mt-4">
+              <div key={id} className="mt-10">
                 {sidebarBlocks[id]}
               </div>
             ),
@@ -476,9 +476,9 @@ export default async function FrontPage() {
           className="border-t border-rule py-6 lg:hidden"
         >
           <div
-            className="mono mx-4 flex items-baseline justify-between text-[9px]"
+            className="mono mx-4 flex items-baseline justify-between text-[11px]"
           >
-            <h2 className="headline hand text-[19px] leading-tight text-accent">
+            <h2 className="headline hand text-[21px] leading-tight text-accent">
               <Copy k="livestrip.kicker" config={frontPage} />
             </h2>
             <span className="text-faint">{live.length} live</span>
@@ -496,10 +496,10 @@ export default async function FrontPage() {
                 <div className="headline text-[20px] leading-tight">
                   {project.name}
                 </div>
-                <p className="flex-1 text-[12.5px] leading-snug text-body-soft">
+                <p className="flex-1 text-[14px] leading-snug text-body-soft">
                   {project.description}
                 </p>
-                <div className="mono text-[9px] tracking-[0.08em] text-faint">
+                <div className="mono text-[11px] tracking-[0.08em] text-faint">
                   {project.tags.at(-1)}
                 </div>
               </a>
