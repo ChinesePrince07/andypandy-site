@@ -5,7 +5,7 @@ import { isHidden } from "@/lib/front-page";
 
 // Things a visitor can open and play with right away, in this order.
 // Add a project's slug here when a new toy (for example a Fourier visualizer) goes live.
-const PLAYABLE = ["composerdle", "desmos-bezier-renderer", "taylor-series"];
+const PLAYABLE = ["brain-skills", "composerdle", "desmos-bezier-renderer", "taylor-series"];
 
 /** Standing "Play" column down the left edge of every page. */
 export default async function Rail() {

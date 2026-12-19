@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN!;
 
-async function getReadmeHtml(repo: string): Promise<string | null> {
+async function getReadmeHtml(repo?: string): Promise<string | null> {
+  if (!repo) return null;
   const headers = {
     Authorization: `token ${GITHUB_TOKEN}`,
     "User-Agent": "personal-site",
@@ -101,14 +102,14 @@ export default async function ProjectPage({
         <div
           className="mono mt-5 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[0.16em]"
         >
-          <a
+          {project.repo && (<a
             href={`https://github.com/${project.repo}`}
             target="_blank"
             rel="noopener noreferrer"
             className="border-b border-accent pb-px text-accent"
           >
             Source
-          </a>
+          </a>)}
           {project.demo && (
             <a
               href={project.demo}

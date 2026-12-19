@@ -13,13 +13,22 @@ export interface Project {
   emoji: string;
   demo?: string;
   appStore?: string;
-  repo: string;
+  repo?: string; // ponytail: no repo = no Source link, no README
   pinned?: boolean;
   liveSiteOrder?: number;
   liveSiteHidden?: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    name: "Brain Skills",
+    slug: "brain-skills",
+    description:
+      "Mental tricks you can train. First skill: name the weekday of any date in your head, with Conway's Doomsday rule, step-by-step lessons and timed practice.",
+    tags: ["JavaScript", "Math"],
+    emoji: "🧠",
+    demo: "https://brain-skills-orcin.vercel.app",
+  },
   {
     name: "Composerdle",
     slug: "composerdle",
