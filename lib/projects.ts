@@ -27,7 +27,7 @@ export const projects: Project[] = [
       "Mental tricks you can train. First skill: name the weekday of any date in your head, with Conway's Doomsday rule, step-by-step lessons and timed practice.",
     tags: ["JavaScript", "Math"],
     emoji: "🧠",
-    demo: "https://brain-skills-orcin.vercel.app",
+    demo: "https://brain.andypandy.org",
   },
   {
     name: "Composerdle",
